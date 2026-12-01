@@ -197,4 +197,16 @@ addons.pkg: $(addsuffix .addons.pkg,$(ADDONS))
 	cd $(RELEASE); unzip -o _MacPlugin.zip
 	rm -f $(RELEASE)/_MacPlugin.zip	
 	
+%.fetchplugin.linux.pkg:
+	echo "\
+	source /etc/profile;\
+	cp -r $(LINUX_PATH)/$(SDK) $(LINUX_PATH)/Build.Linux;\
+	cd $(LINUX_PATH)/Build.Linux;\
+	rm -f _LinuxPlugin.zip;\
+	zip -r _LinuxPlugin.zip All\\ Plugins/$(notdir $*);\
+	exit;\
+	" |	ssh $(LINUX_HOST)
+	scp -B $(LINUX_HOST):$(LINUX_PATH)/Build.Linux/_LinuxPlugin.zip $(RELEASE)/_LinuxPlugin.zip
+	cd $(RELEASE); unzip -o _MacPlugin.zip
+	rm -f $(RELEASE)/_MacPlugin.zip	
 	

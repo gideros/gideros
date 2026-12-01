@@ -103,9 +103,9 @@ linux.libs.install: linux.libs
 
 %.linux.plugin.install:
 	@if [ -d "$(ROOT)/plugins/$*/source/linux" ]; then echo -n "Installing" $*; \
-		mkdir -p $(RELEASE)/"All Plugins"/$*/bin/linux; \
-		cp $(ROOT)/plugins/$*/source/linux/Build/*.so $(RELEASE)/"All Plugins"/$*/bin/linux; \
-		strip $(RELEASE)/"All Plugins"/$*/bin/linux/*.so; \
+		mkdir -p $(RELEASE)/"All Plugins"/$(notdir $*)/bin/linux; \
+		cp $(ROOT)/plugins/$*/source/linux/Build/*.so $(RELEASE)/"All Plugins"/$(notdir $*)/bin/linux; \
+		strip $(RELEASE)/"All Plugins"/$(notdir $*)/bin/linux/*.so; \
 		if [ -n "$(findstring $(notdir $*),$(PLUGINS_DEFAULT))" ]; then \
 			echo " DEFAULT"; mkdir -p $(LINUX_BUILDDIR)/plugins; \
 			cp $(ROOT)/plugins/$*/source/linux/Build/*.so $(LINUX_BUILDDIR)/plugins; \
