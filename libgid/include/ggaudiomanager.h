@@ -63,7 +63,7 @@ public:
     virtual void ChannelRemoveCallbackWithGid(g_id channel, g_id gid) = 0;
     virtual g_bool ChannelIsValid(g_id channel) = 0;
     virtual void ChannelSetWorldPosition(g_id channel, float x, float y, float z, float vx,float vy,float vz) { };
-    virtual void ChannelSetEffect(g_id channel, const char *effect, float *params) { };
+    virtual void ChannelSetEffect(g_id channel, int slot, const char *effect, float *params, int paramCount, int source) { };
 
     virtual void preTick() = 0;
     virtual void postTick() = 0;
@@ -173,7 +173,7 @@ public:
     void ChannelSetLooping(g_id channel, bool looping);
     bool ChannelIsLooping(g_id channel);
     void ChannelSetWorldPosition(g_id channel, float x,float y,float z,float vx,float vy,float vz);
-    void ChannelSetEffect(g_id channel, const char *effect, float *params);
+    void ChannelSetEffect(g_id channel, int slot, const char *effect, float *params, int paramCount, int source);
     g_id ChannelAddCallback(g_id channel, gevent_Callback callback, void *udata);
     void ChannelRemoveCallback(g_id channel, gevent_Callback callback, void *udata);
     void ChannelRemoveCallbackWithGid(g_id channel, g_id gid);
@@ -265,7 +265,7 @@ public:
     void ChannelSetLooping(g_id channel, bool looping);
     bool ChannelIsLooping(g_id channel);
     void ChannelSetWorldPosition(g_id channel, float x,float y,float z,float vx,float vy,float vz);
-    void ChannelSetEffect(g_id channel, const char *effect, float *params);
+    void ChannelSetEffect(g_id channel, int slot, const char *effect, float *params, int paramCount, int source);
     g_id ChannelAddCallback(g_id channel, gevent_Callback callback, void *udata);
     void ChannelRemoveCallback(g_id channel, gevent_Callback callback, void *udata);
     void ChannelRemoveCallbackWithGid(g_id channel, g_id gid);

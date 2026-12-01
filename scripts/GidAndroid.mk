@@ -55,7 +55,7 @@ androidso.clean:
 	@cd $(ROOT)/plugins/$*/source; if [ -d "Android" ]; then cd Android; fi;\
 	$(NDKBUILD) $(MAKEJOBS);\
 	for a in $(ANDROID_ARCHS); do \
-	rm -f libs/$$a/libgideros.so libs/$$a/liblua.so libs/$$a/libgvfs.so; done; 
+	rm -f libs/$$a/libgideros.so libs/$$a/liblua.so libs/$$a/libgvfs.so libs/$$a/libgopenal.so; done; 
 
 %.androidlib.clean:
 	rm -rf $(ROOT)/$*/libs $(ROOT)/$*/obj

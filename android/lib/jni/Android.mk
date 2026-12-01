@@ -21,7 +21,7 @@ include $(PREBUILT_SHARED_LIBRARY)
 ####
 
 include $(CLEAR_VARS)
-LOCAL_MODULE			:= openal
+LOCAL_MODULE			:= gopenal
 
 LOCAL_OPENAL_PATH:=../../../libgid/external/openal-soft
 
@@ -123,7 +123,9 @@ LOCAL_SRC_FILES  := \
         $(LOCAL_OPENAL_PATH)/core/filters/splitter.cpp                 \
         $(LOCAL_OPENAL_PATH)/core/mixer/mixer_c.cpp
 
-include $(BUILD_STATIC_LIBRARY)
+LOCAL_LDLIBS := -ldl -llog -lOpenSLES
+
+include $(BUILD_SHARED_LIBRARY)
 
 #### MP3
 
@@ -560,8 +562,8 @@ LOCAL_SRC_FILES += \
 
 LOCAL_LDLIBS := -lGLESv3 -ldl -llog -lOpenSLES
 
-LOCAL_SHARED_LIBRARIES := gvfs lua
-LOCAL_STATIC_LIBRARIES := openal mpg123 libxmp
+LOCAL_SHARED_LIBRARIES := gvfs lua gopenal
+LOCAL_STATIC_LIBRARIES := gopenal mpg123 libxmp
 
 ifneq ($(OCULUS),)
 LOCAL_LDLIBS += -lEGL -landroid 

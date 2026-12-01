@@ -33,7 +33,7 @@ struct GGSoundInterface
     void (*ChannelSetLooping)(g_id channel, g_bool looping);
     g_bool (*ChannelIsLooping)(g_id channel);
     void (*ChannelSetWorldPosition)(g_id channel,float x,float y,float z,float vx,float vy,float vz);
-    void (*ChannelSetEffect)(g_id channel,const char *effect, float *params);
+    void (*ChannelSetEffect)(g_id channel,int slot, const char *effect, float *params, int paramCount, int source);
     g_id (*ChannelAddCallback)(g_id channel, gevent_Callback callback, void *udata);
     void (*ChannelRemoveCallback)(g_id channel, gevent_Callback callback, void *udata);
     void (*ChannelRemoveCallbackWithGid)(g_id channel, g_id gid);
@@ -339,10 +339,10 @@ public:
             interface.ChannelSetWorldPosition(gid,x,y,z,vx,vy,vz);
     }
 
-    void setEffect(const char *effect,float *params)
+    void setEffect(int slot, const char *effect,float *params, int paramCount, int source)
     {
         if (gid&&interface.ChannelSetEffect)
-            interface.ChannelSetEffect(gid,effect,params);
+            interface.ChannelSetEffect(gid,slot,effect,params, paramCount, source);
     }
 
 
@@ -914,18 +914,22 @@ int AudioBinder::SoundChannel_setEffect(lua_State *L)
 {
     Binder binder(L);
 
+    int slot=luaL_optinteger(L,4,0);
+    int source=luaL_optinteger(L,5,0);
     GGSoundChannel *soundChannel = static_cast<GGSoundChannel*>(binder.getInstance("SoundChannel", 1));
 
     float params[32];
+    int paramCount=0;
     if (lua_istable(L,3)) {
         int tsize=lua_objlen(L,3);
         if (tsize>32) tsize=32;
+        paramCount=tsize;
         for (int k=1;k<=tsize;k++) {
             lua_rawgeti(L,3,k);
             params[k-1]=luaL_checknumber(L,-1);
             lua_pop(L,1);
         }
     }
-    soundChannel->setEffect(luaL_optstring(L,2,NULL),params);
+    soundChannel->setEffect(slot,luaL_optstring(L,2,NULL),params,paramCount,source);
     return 0;
 }

@@ -474,7 +474,7 @@ public:
     {
      }
 
-    void ChannelSetEffect(g_id channel, const char *effect, float *params)
+    void ChannelSetEffect(g_id channel, int slot, const char *effect, float *params, int paramCount, int source)
     {
     }
 

@@ -720,7 +720,7 @@ void GGSoundManager::ChannelSetWorldPosition(g_id channel, float x,float y,float
     channel2->interface->ChannelSetWorldPosition(channel, x,y,z,vx,vy,vz);
 }
 
-void GGSoundManager::ChannelSetEffect(g_id channel, const char *effect, float *params)
+void GGSoundManager::ChannelSetEffect(g_id channel, int slot, const char *effect, float *params, int paramCount, int source)
 {
     std::map<g_id, Channel*>::iterator iter = channels_.find(channel);
     if (iter == channels_.end())
@@ -728,7 +728,7 @@ void GGSoundManager::ChannelSetEffect(g_id channel, const char *effect, float *p
 
     Channel *channel2 = iter->second;
 
-    channel2->interface->ChannelSetEffect(channel, effect, params);
+    channel2->interface->ChannelSetEffect(channel, slot, effect, params, paramCount, source);
 }
 
 g_id GGSoundManager::ChannelAddCallback(g_id channel, gevent_Callback callback, void *udata)
@@ -964,9 +964,9 @@ void GGAudioManager::ChannelSetWorldPosition(g_id channel, float x,float y,float
     return soundManager_->ChannelSetWorldPosition(channel,x,y,z,vx,vy,vz);
 }
 
-void GGAudioManager::ChannelSetEffect(g_id channel, const char *effect, float *params)
+void GGAudioManager::ChannelSetEffect(g_id channel, int slot, const char *effect, float *params, int paramCount, int source)
 {
-    return soundManager_->ChannelSetEffect(channel, effect, params);
+    return soundManager_->ChannelSetEffect(channel, slot, effect, params, paramCount, source);
 }
 
 g_id GGAudioManager::ChannelAddCallback(g_id channel, gevent_Callback callback, void *udata)
@@ -1301,9 +1301,9 @@ void gaudio_ChannelSetWorldPosition(g_id channel, float x,float y,float z,float 
 	s_manager->ChannelSetWorldPosition(channel, x,y,z,vx,vy,vz);
 }
 
-void gaudio_ChannelSetEffect(g_id channel, const char *effect, float *params)
+void gaudio_ChannelSetEffect(g_id channel, int slot, const char *effect, float *params, int paramCount, int source)
 {
-	s_manager->ChannelSetEffect(channel, effect, params);
+	s_manager->ChannelSetEffect(channel, slot, effect, params, paramCount, source);
 }
 
 g_id gaudio_ChannelAddCallback(g_id channel, gevent_Callback callback, void *udata)

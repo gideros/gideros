@@ -218,10 +218,12 @@ public:
         if (channel2->source != 0)
             deleteSourceAndBuffers(channel2);
 #ifdef AL_EFFECT_TYPE
-        if (channel2->slot)
-            alDeleteAuxiliaryEffectSlots(1,&channel2->slot);
-        if (channel2->effect)
-            alDeleteEffects(1,&channel2->effect);
+        for (int k=0;k<4;k++) {
+            if (channel2->slot[k])
+                alDeleteAuxiliaryEffectSlots(1,&channel2->slot[k]);
+            if (channel2->effect[k])
+                alDeleteEffects(1,&channel2->effect[k]);
+        }
 #endif
         channel2->sound->loader.close(channel2->file);
 
@@ -461,8 +463,9 @@ public:
          }
     }
 
-    void ChannelSetEffect(g_id channel, const char *effect, float *params)
+    void ChannelSetEffect(g_id channel, int slot, const char *effect, float *params, int paramCount, int source)
     {
+    	if ((slot<0)||(slot>=4)) return;
 #ifdef AL_EFFECT_TYPE
         std::map<g_id, Channel*>::iterator iter = channels_.find(channel);
         if (iter == channels_.end())
@@ -478,38 +481,58 @@ public:
             etype=AL_EFFECT_EQUALIZER;
             esubtype=1;
         }
+        if (!etype)
+            etype=strtoul(effect,NULL,10);
         if (etype) {
-    		if (!channel2->slot)
-    			alGenAuxiliaryEffectSlots(1, &channel2->slot);
-            if (!channel2->effect)
-                alGenEffects(1, &channel2->effect);
-            alEffecti(channel2->effect, AL_EFFECT_TYPE, etype);
+    		if (!channel2->slot[slot])
+    			alGenAuxiliaryEffectSlots(1, &channel2->slot[slot]);
+            if (!channel2->effect[slot])
+                alGenEffects(1, &channel2->effect[slot]);
+            alEffecti(channel2->effect[slot], AL_EFFECT_TYPE, etype);
             if (params) {
                 switch (etype) {
                     case AL_EFFECT_EQUALIZER:
                     {
                         //Set params
                         if (esubtype==1)
-                            alEffectfv(channel2->effect,AL_EQUALIZER_BIQUADS,params+1);
+                            alEffectfv(channel2->effect[slot],AL_EQUALIZER_BIQUADS,params+1);
                         else
                             for (int p=AL_EQUALIZER_LOW_GAIN;p<=AL_EQUALIZER_HIGH_CUTOFF;p++)
-                                alEffectf(channel2->effect,p,params[p]);
+                                alEffectf(channel2->effect[slot],p,params[p]);
                     }
                     break;
                 }
-                alSourcef(channel2->source, AL_DIRECT_GAIN,params[0]);
+                if (etype&AL_EFFECT_USER)
+                    alEffectfv(channel2->effect[slot],paramCount-1,params+1);
+                if (source<0) //No chaining
+                    alSourcef(channel2->source, AL_DIRECT_GAIN,params[0]);
             }
-            alAuxiliaryEffectSloti(channel2->slot, AL_EFFECTSLOT_EFFECT, (ALint)channel2->effect);
-            alSource3i(channel2->source, AL_AUXILIARY_SEND_FILTER, (ALint)channel2->slot, 0, AL_FILTER_NULL);
+            alAuxiliaryEffectSloti(channel2->slot[slot], AL_EFFECTSLOT_EFFECT, (ALint)channel2->effect[slot]);
+            if (source<0)
+                alSource3i(channel2->source, AL_AUXILIARY_SEND_FILTER, (ALint)channel2->slot[slot], slot, AL_FILTER_NULL);
+            else
+                alAuxiliaryEffectSloti(channel2->slot[source], AL_EFFECTSLOT_TARGET_SOFT, channel2->slot[slot]);
         }
         else {
-            if (channel2->slot)
-                alDeleteAuxiliaryEffectSlots(1,&channel2->slot);
-            if (channel2->effect)
-                alDeleteEffects(1,&channel2->effect);
-            alSourcef(channel2->source, AL_DIRECT_GAIN,1);
-            channel2->slot=0;
-	   		channel2->effect=0;
+            alSource3i(channel2->source, AL_AUXILIARY_SEND_FILTER, AL_EFFECTSLOT_NULL, slot, AL_FILTER_NULL);
+            //Check for references
+            ALint starget=0;
+            alGetAuxiliaryEffectSloti(channel2->slot[slot], AL_EFFECTSLOT_TARGET_SOFT, &starget);
+            for (int cslot=0;cslot<4;cslot++) {
+                ALint ctarget=0;
+                alGetAuxiliaryEffectSloti(channel2->slot[cslot], AL_EFFECTSLOT_TARGET_SOFT, &ctarget);
+                if (((ALuint)ctarget)==channel2->slot[slot]) {
+                    alAuxiliaryEffectSloti(channel2->slot[cslot], AL_EFFECTSLOT_TARGET_SOFT, starget);
+                }
+            }
+            if (channel2->slot[slot])
+                alDeleteAuxiliaryEffectSlots(1,&channel2->slot[slot]);
+            if (channel2->effect[slot])
+                alDeleteEffects(1,&channel2->effect[slot]);
+            if (source<0)
+                alSourcef(channel2->source, AL_DIRECT_GAIN,1);
+            channel2->slot[slot]=0;
+	   		channel2->effect[slot]=0;
     	}
 #endif
     }
@@ -692,8 +715,8 @@ private:
             file(file),
             sound(sound),
             source(source),
-			effect(0),
-			slot(0),
+			effect{0,0,0,0},
+			slot{0,0,0,0},
             paused(true),
             volume(1.f),
             pitch(1.f),
@@ -710,8 +733,8 @@ private:
         g_id file;
         Sound *sound;
         ALuint source;
-        ALuint effect;
-        ALuint slot;
+        ALuint effect[4];
+        ALuint slot[4];
         bool paused;
         float volume;
         float pitch;

@@ -88,13 +88,13 @@ winrt.libs: winrt.lua winrt.gvfs winrt.openal
 winrt.libs.clean: winrt.lua.clean winrt.gvfs.clean
 
 %.plugin.winrt:
-	$(call WINRT_BUILD_WIN,plugins/$*/source/winrt,$*)
-	mkdir -p $(RELEASE)/All\ Plugins/$*/bin/WinRT/Win32
-	#mkdir -p $(RELEASE)/All\ Plugins/$*/bin/WinRT/ARM
-	mkdir -p $(RELEASE)/All\ Plugins/$*/bin/WinRT/x64
-	#cp plugins/$*/source/winrt/$*/$*.Windows/ARM/$(WINRT_CONF)/$*.Windows/*.Windows.lib $(RELEASE)/All\ Plugins/$*/bin/WinRT/ARM/
-	cp plugins/$*/source/winrt/$*/$*.Windows/$(WINRT_CONF)/$*.Windows/*.Windows.lib $(RELEASE)/All\ Plugins/$*/bin/WinRT/Win32/
-	cp plugins/$*/source/winrt/$*/$*.Windows/x64/$(WINRT_CONF)/$*.Windows/*.Windows.lib $(RELEASE)/All\ Plugins/$*/bin/WinRT/x64
+	$(call WINRT_BUILD_WIN,plugins/$*/source/winrt,$(notdir $*))
+	mkdir -p $(RELEASE)/All\ Plugins/$(notdir $*)/bin/WinRT/Win32
+	#mkdir -p $(RELEASE)/All\ Plugins/$(notdir $*)/bin/WinRT/ARM
+	mkdir -p $(RELEASE)/All\ Plugins/$(notdir $*)/bin/WinRT/x64
+	#cp plugins/$*/source/winrt/$(notdir $*)/$(notdir $*).Windows/ARM/$(WINRT_CONF)/$(notdir $*).Windows/*.Windows.lib $(RELEASE)/All\ Plugins/$(notdir $*)/bin/WinRT/ARM/
+	cp plugins/$*/source/winrt/$(notdir $*)/$(notdir $*).Windows/$(WINRT_CONF)/$(notdir $*).Windows/*.Windows.lib $(RELEASE)/All\ Plugins/$(notdir $*)/bin/WinRT/Win32/
+	cp plugins/$*/source/winrt/$(notdir $*)/$(notdir $*).Windows/x64/$(WINRT_CONF)/$(notdir $*).Windows/*.Windows.lib $(RELEASE)/All\ Plugins/$(notdir $*)/bin/WinRT/x64
 
 %.eplugin.winrt:
 	$(call WINRT_BUILD_WIN,plugins/$*/source/winrt/$*,$*)

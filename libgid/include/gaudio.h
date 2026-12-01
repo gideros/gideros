@@ -82,7 +82,7 @@ G_API void gaudio_ChannelRemoveCallbackWithGid(g_id channel, g_id gid);
 G_API g_id gaudio_ChannelAddSyncPoint(g_id channel, unsigned int position, void *udata);
 G_API void gaudio_ChannelDeleteSyncPoint(g_id channel, g_id syncPoint);
 G_API void gaudio_ChannelSetWorldPosition(g_id channel, float x,float y,float z,float vx,float vy,float vz);
-G_API void gaudio_ChannelSetEffect(g_id channel, const char *effect, float *params);
+G_API void gaudio_ChannelSetEffect(g_id channel, int slot, const char *effect, float *params, int paramCount, int source);
 
 // background music & background channel
 
