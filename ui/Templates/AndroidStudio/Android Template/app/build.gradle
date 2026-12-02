@@ -7,7 +7,7 @@ base {
 
 android {
     compileSdk 23
-    namespace "com.giderosmobile.androidtemplate"
+    namespace="com.giderosmobile.androidtemplate"
     
      buildFeatures {
         buildConfig = true
@@ -21,7 +21,7 @@ android {
             abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
         }
 	    versionCode 1
-    	multiDexEnabled true
+    	multiDexEnabled=true
     }
     
     signingConfigs {
@@ -35,30 +35,30 @@ android {
     
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt'
-            //signingConfig signingConfigs.release
+            //signingConfig=signingConfigs.release
+			//TAG-GRADLE-BUILDRELEASE//
         }
     }
-    namespace 'com.giderosmobile.androidtemplate'
     androidResources {
-        ignoreAssetsPattern '!._'
+        ignoreAssetsPattern='!._'
     }
 }
 
 repositories {
 	maven {
-		url "https://maven.google.com"
+		url="https://maven.google.com"
 	}
-   flatDir {
-       dirs 'libs'
-   }
 	//TAG-GRADLE-APPREPOS//
 }
 
 dependencies {
     implementation files('libs/gideros.aar')
     //TAG-DEPENDENCIES//    
+        implementation('androidx.fragment:fragment:1.9.1') {
+            because 'Google Play Console asks for 1.2.0'
+        }
 }
 
 //TAG-APP-GRADLE-MAIN//

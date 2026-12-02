@@ -1,0 +1,2 @@
+# Keep Gideros classes for JNI linking
+-keep class com.giderosmobile.** { *; }

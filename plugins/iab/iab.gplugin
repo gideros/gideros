@@ -65,7 +65,7 @@
 					<orig>//TAG-DEPENDENCIES//</orig>								
 					<by>
         implementation 'com.android.billingclient:billing:9.1.0'
-		implementation 'androidx.annotation:annotation:1.10.0'
+		implementation 'androidx.annotation:annotation:1.11.0'
 					</by>
 				</append>
 			</replacelist>			
