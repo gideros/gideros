@@ -33,7 +33,7 @@ QMainWindow::separator {
      <x>0</x>
      <y>0</y>
      <width>1131</width>
-     <height>23</height>
+     <height>21</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">
@@ -771,7 +771,7 @@ Gideros Player, Play button is enabled.</string>
   </action>
   <action name="actionBlock_comment_start">
    <property name="text">
-    <string>--[[</string>
+    <string>Block comment start --[[</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+K</string>
@@ -779,7 +779,7 @@ Gideros Player, Play button is enabled.</string>
   </action>
   <action name="actionBlock_comment_end">
    <property name="text">
-    <string>]]</string>
+    <string>Block comment end ]]</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+Shift+K</string>
