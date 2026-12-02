@@ -9,10 +9,13 @@
 
 #include <stdlib.h>
 
+
 #if defined(OPENAL_SUBDIR_OPENAL)
 #include <OpenAL/al.h>
 #include <OpenAL/alc.h>
 #elif defined(OPENAL_SUBDIR_AL)
+#define AL_ALEXT_PROTOTYPES
+#include "AL/alext.h"
 #include <AL/al.h>
 #include <AL/alc.h>
 #else
@@ -29,7 +32,9 @@
 #include <pthread.h>
 #else
 #include <thread>
+#include <mutex>
 #endif
+#include <atomic>
 #include <math.h>
 
 #ifdef __APPLE__
@@ -85,6 +90,7 @@ static void calculateAmplitudeData(int numChannels, int bitsPerSample, gmicropho
         event->averageAmplitude = (float) sqrt(sum / n);
     }
 }
+
 
 class GMicrophoneManager
 {
@@ -177,17 +183,23 @@ public:
                 format = AL_FORMAT_STEREO16;
         }
 
-        ALCdevice *device = alcCaptureOpenDevice(deviceName, sampleRate, format, sampleRate / 5);
-        if (device == NULL)
-        {
-            if (error)
-                *error = GMICROPHONE_CANNOT_OPEN_DEVICE;
-            return 0;
+        ALCdevice *device=nullptr;
+        if (deviceName&&(!strcmp(deviceName,"loopback"))) {
+            // nullptr device will mean loopback
+        }
+        else {
+            device = alcCaptureOpenDevice(deviceName, sampleRate, format, sampleRate / 5);
+            if (device == NULL)
+            {
+                if (error)
+                    *error = GMICROPHONE_CANNOT_OPEN_DEVICE;
+                return 0;
+            }
         }
 
         g_id gid = g_NextId();
 
-        microphones_[gid] = new Microphone(gid, device, numChannels, bitsPerSample);
+        microphones_[gid] = new Microphone(gid, device, numChannels, bitsPerSample, sampleRate);
 
         if (error)
             *error = GMICROPHONE_NO_ERROR;
@@ -205,8 +217,8 @@ public:
         Microphone *microphone2 = iter->second;
 
         Stop(microphone);
-
-        alcCaptureCloseDevice(microphone2->device);
+        if (microphone2->device!=nullptr)
+            alcCaptureCloseDevice(microphone2->device);
 
         delete microphone2;
 
@@ -304,11 +316,12 @@ private:
     class Microphone
     {
     public:
-        Microphone(g_id gid, ALCdevice *device, int numChannels, int bitsPerSample) :
+        Microphone(g_id gid, ALCdevice *device, int numChannels, int bitsPerSample, int samplerate) :
             gid(gid),
             device(device),
             numChannels(numChannels),
             bitsPerSample(bitsPerSample),
+            sampleRate(samplerate),
             isStarted(false)
         {
             bytesPerSample = ((bitsPerSample + 7) / 8) * numChannels;
@@ -316,7 +329,15 @@ private:
 
         void run()
         {
-            alcCaptureStart(device);
+            if (device!=nullptr)
+                alcCaptureStart(device);
+            else {
+#ifdef AL_ALEXT_PROTOTYPES
+                outBufferSize=0;
+                alHooksTarget=this;
+                alSetGlobalOutputHooks(&alHooks);
+#endif
+            }
 
             size_t structSize = sizeof(gmicrophone_DataAvailableEvent);
 
@@ -335,7 +356,13 @@ private:
                     break;
 
                 ALint sampleCount;
-                alcGetIntegerv(device, ALC_CAPTURE_SAMPLES, sizeof(sampleCount), &sampleCount);
+                if (device!=nullptr)
+                    alcGetIntegerv(device, ALC_CAPTURE_SAMPLES, sizeof(sampleCount), &sampleCount);
+                else {
+#ifdef AL_ALEXT_PROTOTYPES
+                    sampleCount=outBufferSize/bytesPerSample;
+#endif
+                }
 
                 if (sampleCount == 0)
                     continue;
@@ -348,14 +375,30 @@ private:
                 event->data = (char*)event + structSize;
                 event->sampleCount = sampleCount;
 
-                alcCaptureSamples(device, event->data, sampleCount);
+                if (device!=nullptr)
+                    alcCaptureSamples(device, event->data, sampleCount);
+                else {
+#ifdef AL_ALEXT_PROTOTYPES
+                    std::lock_guard<std::mutex> lock(outMutex);
+                    int sz=sampleCount*bytesPerSample;
+                    memcpy(event->data,outBuffer,sz);
+                    outBufferSize-=sz;
+                    memmove(outBuffer,outBuffer+sz,outBufferSize);
+#endif
+                }
 
                 calculateAmplitudeData(numChannels, bitsPerSample, event);
 
                 gevent_EnqueueEvent(gid, callback_s, GMICROPHONE_DATA_AVAILABLE_EVENT, event, 1, this);
             }
 
-            alcCaptureStop(device);
+            if (device!=nullptr)
+                alcCaptureStop(device);
+            else {
+#ifdef AL_ALEXT_PROTOTYPES
+                alSetGlobalOutputHooks(nullptr);
+#endif
+            }
         }
 
         g_id addCallback(gevent_Callback callback, void *udata)
@@ -378,7 +421,9 @@ private:
         int numChannels;
         int bitsPerSample;
         int bytesPerSample;
+        int sampleRate;
         bool isStarted;
+
 #ifdef USE_PTHREADS
         pthread_t thread;
 #else
@@ -397,12 +442,99 @@ private:
             callbackList_.dispatchEvent(type, event);
         }
 
+#ifdef AL_ALEXT_PROTOTYPES
+        std::mutex outMutex;
+        std::atomic<size_t> outBufferSize;
+        uint8_t outBuffer[16384];
+        float outResample[1024*2];
+        int resample(const float *inb,int inRate,int inSamples, float *outb, int outRate, bool mix) {
+            size_t olen=inSamples*outRate/inRate;
+            size_t ilen=inSamples-1;
+            float pt=0;
+            float ptInc=((float)inRate)/outRate;
+            size_t opos=0;
+            while (opos<olen) {
+                size_t ipos=((size_t)pt);
+                float amix=pt-(int)pt;
+                float nsmp;
+                if (ipos<ilen)
+                    nsmp=inb[ipos]*(1-amix)+inb[ipos+1]*amix;
+                else
+                    nsmp=inb[ipos];
+                if (mix)
+                    outb[opos++]=(nsmp+outb[opos])/2;
+                else
+                    outb[opos++]=nsmp;
+                pt+=ptInc;
+            }
+            return opos;
+        }
+        void output(const float **channels, int nChannels, int nSamples)
+        {
+            if (nSamples>1024) nSamples=1024;
+            if (nChannels>2) nChannels=2;
+            if (nChannels<1) return;
+            int sSamples=resample(channels[0],48000,nSamples,outResample,sampleRate,false);
+            if (nChannels==1)
+            {
+                if (numChannels==2)
+                    memcpy(outResample+1024,outResample,sizeof(float)*sSamples); // 1->2
+            }
+            else
+            {
+                if (numChannels==2)
+                    resample(channels[1],48000,nSamples,outResample+1024,sampleRate,false);
+                else
+                    resample(channels[1],48000,nSamples,outResample,sampleRate,true); //2->1
+            }
+
+            {
+                std::lock_guard<std::mutex> lock(outMutex);
+                int rsmp=(sizeof(outBuffer)-outBufferSize)/(bytesPerSample*numChannels);
+                if (rsmp>sSamples) rsmp=sSamples;
+                if (bytesPerSample==2)
+                {
+                    signed short *out=(signed short *)(outBuffer+outBufferSize);
+                    for (int k=0;k<rsmp;k++) {
+                        *(out++)=(signed short)(outResample[k]*32767);
+                        if (numChannels==2)
+                            *(out++)=(signed short)(outResample[1024+k]*32767);
+                    }
+                }
+                else
+                {
+                    unsigned char *out=(unsigned char *)(outBuffer+outBufferSize);
+                    for (int k=0;k<rsmp;k++) {
+                        *(out++)=(unsigned char)(outResample[k]*127+128);
+                        if (numChannels==2)
+                            *(out++)=(unsigned char)(outResample[1024+k]*127+128);
+                    }
+                }
+                outBufferSize+=rsmp*bytesPerSample*numChannels;
+            }
+        }
+
+        static void output_s(const float **channels, int nChannel, int nSamples)
+        {
+            if (alHooksTarget)
+                static_cast<Microphone*>(alHooksTarget)->output(channels,nChannel,nSamples);
+        }
+        static GlobalOutputHooks alHooks;
+        static Microphone *alHooksTarget;
+#endif
+
     private:
         gevent_CallbackList callbackList_;
     };
 
     std::map<g_id, Microphone*> microphones_;
 };
+
+GlobalOutputHooks GMicrophoneManager::Microphone::alHooks={
+    .output= GMicrophoneManager::Microphone::output_s
+};
+GMicrophoneManager::Microphone *GMicrophoneManager::Microphone::alHooksTarget=nullptr;
+
 
 static GMicrophoneManager *s_manager = NULL;
 

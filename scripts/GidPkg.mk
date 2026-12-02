@@ -207,6 +207,6 @@ addons.pkg: $(addsuffix .addons.pkg,$(ADDONS))
 	exit;\
 	" |	ssh $(LINUX_HOST)
 	scp -B $(LINUX_HOST):$(LINUX_PATH)/Build.Linux/_LinuxPlugin.zip $(RELEASE)/_LinuxPlugin.zip
-	cd $(RELEASE); unzip -o _MacPlugin.zip
-	rm -f $(RELEASE)/_MacPlugin.zip	
+	cd $(RELEASE); unzip -o _LinuxPlugin.zip
+	rm -f $(RELEASE)/_LinuxPlugin.zip	
 	
