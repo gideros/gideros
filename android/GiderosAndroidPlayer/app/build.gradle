@@ -10,7 +10,7 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.txt'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt'
         }
     }
     dependencies {
@@ -18,18 +18,92 @@ android {
     namespace 'com.giderosmobile.android.player'
 }
 
-android.libraryVariants.all { variant ->
-    String variantCap = variant.name.capitalize();
-    String taskName = String.format("stripRedefined%sClasses", variantCap)
-    String preTaskName = String.format("compile%sJavaWithJavac", variantCap)
-    task "${taskName}"  {
-        doLast {
-            String gpath="${buildDir}/intermediates/javac/${variant.name}/compile${variant.name}JavaWithJavac/classes/com/giderosmobile/android";
-            file("${gpath}/GiderosSettings.class").delete()
-            file("${gpath}/player/BuildConfig.class").delete()
-            file("${gpath}/player/R.class").delete()
+
+import com.android.build.api.artifact.ScopedArtifact
+import com.android.build.api.variant.ScopedArtifacts
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.Directory
+import org.gradle.api.file.RegularFile
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.provider.ListProperty
+import org.gradle.api.tasks.InputFiles
+import org.gradle.api.tasks.OutputFile
+import org.gradle.api.tasks.TaskAction
+import java.util.jar.JarEntry
+import java.util.jar.JarFile
+import java.util.jar.JarOutputStream
+
+// 1. Définition de la tâche de filtrage des classes
+abstract class StripRedefinedClassesTask extends DefaultTask {
+    @InputFiles
+    abstract ListProperty<RegularFile> getAllJars()
+
+    @InputFiles
+    abstract ListProperty<Directory> getAllDirectories()
+
+    @OutputFile
+    abstract RegularFileProperty getOutput()
+
+    @TaskAction
+    void taskAction() {
+        Set<String> excludedPaths = [
+            "com/giderosmobile/android/GiderosSettings.class",
+            "com/giderosmobile/android/player/BuildConfig.class",
+            "com/giderosmobile/android/player/R.class"
+        ] as Set
+
+        JarOutputStream jarOutput = new JarOutputStream(new FileOutputStream(output.get().asFile))
+        try {
+            // Copie et filtre les fichiers .jar entrants
+            allJars.get().each { jarInput ->
+                JarFile jarFile = new JarFile(jarInput.asFile)
+                try {
+                    jarFile.entries().each { entry ->
+                        if (!excludedPaths.contains(entry.name) && !entry.name.startsWith("com/giderosmobile/android/player/R\$")) {
+                            jarOutput.putNextEntry(new JarEntry(entry.name))
+                            jarFile.getInputStream(entry).withCloseable { is ->
+                                jarOutput << is
+                            }
+                            jarOutput.closeEntry()
+                        }
+                    }
+                } finally {
+                    jarFile.close()
+                }
+            }
+
+            // Copie et filtre les dossiers de classes entrants
+            allDirectories.get().each { dirInput ->
+                File rootDir = dirInput.asFile
+                rootDir.eachFileRecurse { file ->
+                    if (file.isFile()) {
+                        String relativePath = rootDir.toPath().relativize(file.toPath()).toString().replace('\\', '/')
+                        if (!excludedPaths.contains(relativePath) && !relativePath.startsWith("com/giderosmobile/android/player/R\$")) {
+                            jarOutput.putNextEntry(new JarEntry(relativePath))
+                            file.withInputStream { is ->
+                                jarOutput << is
+                            }
+                            jarOutput.closeEntry()
+                        }
+                    }
+                }
+            }
+        } finally {
+            jarOutput.close()
         }
     }
-    
-    tasks.named(preTaskName) { finalizedBy(taskName) }    
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def taskProvider = tasks.register("stripRedefined${variant.name.capitalize()}Classes", StripRedefinedClassesTask)
+        variant.artifacts.forScope(ScopedArtifacts.Scope.PROJECT)
+            .use(taskProvider)
+            .toTransform(
+                ScopedArtifact.CLASSES.INSTANCE,
+                { it.getAllJars() },
+                { it.getAllDirectories() },
+                { it.getOutput() }
+            )
+    }
 }

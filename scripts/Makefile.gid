@@ -37,7 +37,7 @@ PLUGINS_QTWINONLY:=$(filter-out steam,$(PLUGINS_QTWINONLY))
 PLUGINS_QTMACONLY:=$(filter-out steam,$(PLUGINS_QTMACONLY))
 endif
 PLUGINS_WIN32=$(PLUGINS_MOST) controller spout luamidi
-PLUGINS_ANDROID=$(PLUGINS_MOST) gmedia ads controller countly gaming giftiz googlebilling \
+PLUGINS_ANDROID=$(PLUGINS_MOST) gmedia ads controller countly gaming googlebilling \
 				googlelicensing googleplay iab native notification storedetector \
 				camera tts megacool map share storereview
 PLUGINS_HTML5=$(PLUGINS_ALL) controller ads Facebook
