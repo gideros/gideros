@@ -25,6 +25,10 @@
 #include <alc.h>
 #endif
 
+#if defined(QT_CORE_LIB) || defined(QT_VERSION)
+#include <QtGlobal>
+#endif
+
 #ifndef Q_OS_APPLE
 //Loop back should be available on every platform, but currently not on QT Mac
 #define HAS_LOOPBACK
@@ -40,7 +44,7 @@
 #include <atomic>
 #include <math.h>
 
-#ifdef __APPLE__
+#ifdef Q_OS_APPLE
 #include <QApplication>
 #include <QPermissions>
 
@@ -147,7 +151,7 @@ public:
             return 0;
         }
 
-#ifdef __APPLE__
+#ifdef Q_OS_APPLE
         // Request permission to access the camera and microphone.
         QMicrophonePermission microphonePermission;
         switch (qApp->checkPermission(microphonePermission))
