@@ -23,7 +23,7 @@
 #endif
 
 #ifndef GIDEROS_VERSION
-#define GIDEROS_VERSION "2026.11"
+#define GIDEROS_VERSION "2026.12"
 #endif
 
 #endif
