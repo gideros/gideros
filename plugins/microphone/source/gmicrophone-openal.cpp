@@ -14,7 +14,9 @@
 #include <OpenAL/al.h>
 #include <OpenAL/alc.h>
 #elif defined(OPENAL_SUBDIR_AL)
+#ifndef AL_ALEXT_PROTOTYPES
 #define AL_ALEXT_PROTOTYPES
+#endif
 #include "AL/alext.h"
 #include <AL/al.h>
 #include <AL/alc.h>
@@ -23,17 +25,18 @@
 #include <alc.h>
 #endif
 
+#ifndef Q_OS_APPLE
+//Loop back should be available on every platform, but currently not on QT Mac
+#define HAS_LOOPBACK
+#endif
+
 #ifdef WINSTORE
 #undef max
 #endif
 
 #include <map>
-#ifdef USE_PTHREADS
-#include <pthread.h>
-#else
 #include <thread>
 #include <mutex>
-#endif
 #include <atomic>
 #include <math.h>
 
@@ -238,11 +241,7 @@ public:
             return;
 
         microphone2->exit = false;
-#ifdef USE_PTHREADS
-        pthread_create(&microphone2->thread, NULL, run_s, microphone2);
-#else
-		microphone2->thread=std::thread(run_s, microphone2);
-#endif
+	microphone2->thread=std::thread(run_s, microphone2);
         microphone2->isStarted = true;
     }
 
@@ -259,11 +258,7 @@ public:
             return;
 
         microphone2->exit = true;
-#ifdef USE_PTHREADS
-        pthread_join(microphone2->thread, NULL);
-#else
-		microphone2->thread.join();
-#endif
+	microphone2->thread.join();
         microphone2->isStarted = false;
 
         gevent_RemoveEventsWithGid(microphone2->gid);
@@ -332,7 +327,7 @@ private:
             if (device!=nullptr)
                 alcCaptureStart(device);
             else {
-#ifdef AL_ALEXT_PROTOTYPES
+#ifdef HAS_LOOPBACK
                 outBufferSize=0;
                 alHooksTarget=this;
                 alSetGlobalOutputHooks(&alHooks);
@@ -359,7 +354,7 @@ private:
                 if (device!=nullptr)
                     alcGetIntegerv(device, ALC_CAPTURE_SAMPLES, sizeof(sampleCount), &sampleCount);
                 else {
-#ifdef AL_ALEXT_PROTOTYPES
+#ifdef HAS_LOOPBACK
                     sampleCount=outBufferSize/bytesPerSample;
 #endif
                 }
@@ -378,7 +373,7 @@ private:
                 if (device!=nullptr)
                     alcCaptureSamples(device, event->data, sampleCount);
                 else {
-#ifdef AL_ALEXT_PROTOTYPES
+#ifdef HAS_LOOPBACK
                     std::lock_guard<std::mutex> lock(outMutex);
                     int sz=sampleCount*bytesPerSample;
                     memcpy(event->data,outBuffer,sz);
@@ -395,7 +390,7 @@ private:
             if (device!=nullptr)
                 alcCaptureStop(device);
             else {
-#ifdef AL_ALEXT_PROTOTYPES
+#ifdef HAS_LOOPBACK
                 alSetGlobalOutputHooks(nullptr);
 #endif
             }
@@ -424,11 +419,7 @@ private:
         int sampleRate;
         bool isStarted;
 
-#ifdef USE_PTHREADS
-        pthread_t thread;
-#else
         std::thread thread;
-#endif        
         volatile bool exit;
 
     private:
@@ -442,7 +433,7 @@ private:
             callbackList_.dispatchEvent(type, event);
         }
 
-#ifdef AL_ALEXT_PROTOTYPES
+#ifdef HAS_LOOPBACK
         std::mutex outMutex;
         std::atomic<size_t> outBufferSize;
         uint8_t outBuffer[16384];
@@ -530,11 +521,12 @@ private:
     std::map<g_id, Microphone*> microphones_;
 };
 
+#ifdef HAS_LOOPBACK
 GlobalOutputHooks GMicrophoneManager::Microphone::alHooks={
     .output= GMicrophoneManager::Microphone::output_s
 };
 GMicrophoneManager::Microphone *GMicrophoneManager::Microphone::alHooksTarget=nullptr;
-
+#endif
 
 static GMicrophoneManager *s_manager = NULL;
 
