@@ -86,9 +86,7 @@ macx {
         -L"../$$LUA_ENGINE" -llua\
         -L"../libgideros" -lgideros\
         -L"../libpystring" -lpystring\
-		-lz\
-#        -L"../libgid/external/zlib-1.2.8/build/clang_64" -lzlibx\
-#        -L"../libgid/external/glew-1.10.0/lib/clang_64" -lGLEW\
+	-lz
 
     # x86_64 only: arm64 macOS refuses an executable with a small __PAGEZERO
     QMAKE_LFLAGS += -Xarch_x86_64 -Wl,-pagezero_size,10000 -Xarch_x86_64 -Wl,-image_base,100000000
@@ -102,17 +100,13 @@ unix:!macx {
     TARGET = GiderosPlayer
     DEFINES += STRICT_LINUX
     LIBS += \
-#        -L"../libgid/external/zlib-1.2.8/build/gcc484_64" -lzlibx\
-#        -L"../libgid/external/glew-1.10.0/lib/gcc484_64" -lGLEW\
-#        -lwsock32\
-#        -liphlpapi\
-		-lz\
+	-lz\
+	../libgid/openal/libopenal.so \
         ../libgid/libgid.so \
         ../libgvfs/libgvfs.so \
         ../$$LUA_ENGINE/liblua.so \
         ../libgideros/libgideros.so \
         ../libpystring/libpystring.so
-    LIBS += "../libgid/external/openal-soft-1.13/build/gcc484_64/libopenal.so"
     QMAKE_CXXFLAGS += -std=gnu++17
     QMAKE_LFLAGS += '-Wl,-rpath,\'\$$ORIGIN\''
 }

@@ -31,8 +31,6 @@ win32{
     TARGET = WindowsDesktopTemplate
 
     LIBS += -lopengl32 \
-#        -L"../libgid/external/zlib-1.2.8/build/mingw48_32" -lzlibx \
-#        -L"../libgid/external/glew-1.10.0/lib/mingw48_32" -lglew32 \
         -L"../libgid/$$_CONFIG_" -lgid \
         -L"../libgvfs/$$_CONFIG_" -lgvfs \
         -L"../$$LUA_ENGINE/$$_CONFIG_" -llua \
@@ -74,17 +72,13 @@ unix:!macx {
 
     DEFINES += STRICT_LINUX
     LIBS += \
-#        -L"../libgid/external/zlib-1.2.8/build/gcc484_64" -lzlibx\
-#        -L"../libgid/external/glew-1.10.0/lib/gcc484_64" -lGLEW\
-#        -lwsock32 \
-#        -liphlpapi \
 	-lz \
         ../libgid/libgid.so \
+	../libgid/openal/libopenal.so \
         ../libgvfs/libgvfs.so \
         ../$$LUA_ENGINE/liblua.so \
         ../libgideros/libgideros.so \
         ../libpystring/libpystring.so
-    LIBS += "../libgid/external/openal-soft-1.13/build/gcc484_64/libopenal.so"
     QMAKE_CXXFLAGS += -std=gnu++17
     QMAKE_LFLAGS += '-Wl,-rpath,\'\$$ORIGIN\''
 }
