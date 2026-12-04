@@ -7,161 +7,283 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0388BC902840D8A300D90282 /* ALc.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC5B2840D8A300D90282 /* ALc.c */; };
-		0388BC922840D8A300D90282 /* mixer.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC5D2840D8A300D90282 /* mixer.c */; };
-		0388BC932840D8A300D90282 /* mixer_c.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC5E2840D8A300D90282 /* mixer_c.c */; };
-		0388BC942840D8A300D90282 /* mixer_inc.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC5F2840D8A300D90282 /* mixer_inc.c */; };
-		0388BC952840D8A300D90282 /* alcConfig.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC602840D8A300D90282 /* alcConfig.c */; };
-		0388BC972840D8A300D90282 /* ALu.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC622840D8A300D90282 /* ALu.c */; };
-		0388BC982840D8A300D90282 /* hrtf.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BC632840D8A300D90282 /* hrtf.h */; };
-		0388BC992840D8A300D90282 /* alstring.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BC642840D8A300D90282 /* alstring.h */; };
-		0388BC9A2840D8A300D90282 /* bs2b.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC652840D8A300D90282 /* bs2b.c */; };
-		0388BC9B2840D8A300D90282 /* coreaudio.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC672840D8A300D90282 /* coreaudio.c */; };
-		0388BCA02840D8A300D90282 /* base.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC6C2840D8A300D90282 /* base.c */; };
-		0388BCA82840D8A300D90282 /* null.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC742840D8A300D90282 /* null.c */; };
-		0388BCAA2840D8A300D90282 /* loopback.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC762840D8A300D90282 /* loopback.c */; };
-		0388BCAB2840D8A300D90282 /* base.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BC772840D8A300D90282 /* base.h */; };
-		0388BCAE2840D8A300D90282 /* bsinc.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC7A2840D8A300D90282 /* bsinc.c */; };
-		0388BCB02840D8A300D90282 /* helpers.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC7C2840D8A300D90282 /* helpers.c */; };
-		0388BCB12840D8A300D90282 /* hrtf.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC7D2840D8A300D90282 /* hrtf.c */; };
-		0388BCB22840D8A300D90282 /* alcRing.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC7E2840D8A300D90282 /* alcRing.c */; };
-		0388BCB32840D8A300D90282 /* compat.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BC7F2840D8A300D90282 /* compat.h */; };
-		0388BCB52840D8A300D90282 /* vector.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BC812840D8A300D90282 /* vector.h */; };
-		0388BCB62840D8A300D90282 /* autowah.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC832840D8A300D90282 /* autowah.c */; };
-		0388BCB72840D8A300D90282 /* modulator.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC842840D8A300D90282 /* modulator.c */; };
-		0388BCB82840D8A300D90282 /* dedicated.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC852840D8A300D90282 /* dedicated.c */; };
-		0388BCB92840D8A300D90282 /* chorus.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC862840D8A300D90282 /* chorus.c */; };
-		0388BCBA2840D8A300D90282 /* equalizer.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC872840D8A300D90282 /* equalizer.c */; };
-		0388BCBB2840D8A300D90282 /* flanger.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC882840D8A300D90282 /* flanger.c */; };
-		0388BCBC2840D8A300D90282 /* distortion.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC892840D8A300D90282 /* distortion.c */; };
-		0388BCBD2840D8A300D90282 /* compressor.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC8A2840D8A300D90282 /* compressor.c */; };
-		0388BCBE2840D8A300D90282 /* reverb.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC8B2840D8A300D90282 /* reverb.c */; };
-		0388BCBF2840D8A300D90282 /* null.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC8C2840D8A300D90282 /* null.c */; };
-		0388BCC02840D8A300D90282 /* echo.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC8D2840D8A300D90282 /* echo.c */; };
-		0388BCC12840D8A300D90282 /* panning.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BC8E2840D8A300D90282 /* panning.c */; };
-		0388BCC22840D8A300D90282 /* mixer_defs.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BC8F2840D8A300D90282 /* mixer_defs.h */; };
-		0388BCC82840D8D000D90282 /* uintmap.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BCC42840D8D000D90282 /* uintmap.c */; };
-		0388BCC92840D8D000D90282 /* atomic.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BCC52840D8D000D90282 /* atomic.c */; };
-		0388BCCA2840D8D000D90282 /* rwlock.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BCC62840D8D000D90282 /* rwlock.c */; };
-		0388BCCB2840D8D000D90282 /* threads.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BCC72840D8D000D90282 /* threads.c */; };
-		0388BCE62840D8E700D90282 /* alExtension.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BCCD2840D8E700D90282 /* alExtension.c */; };
-		0388BCE72840D8E700D90282 /* alError.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BCCE2840D8E700D90282 /* alError.c */; };
-		0388BCE82840D8E700D90282 /* alListener.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BCCF2840D8E700D90282 /* alListener.c */; };
-		0388BCE92840D8E700D90282 /* alAuxEffectSlot.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BCD12840D8E700D90282 /* alAuxEffectSlot.h */; };
-		0388BCEA2840D8E700D90282 /* config.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BCD22840D8E700D90282 /* config.h */; };
-		0388BCEB2840D8E700D90282 /* alBuffer.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BCD32840D8E700D90282 /* alBuffer.h */; };
-		0388BCEC2840D8E700D90282 /* alFilter.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BCD42840D8E700D90282 /* alFilter.h */; };
-		0388BCED2840D8E700D90282 /* alThunk.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BCD52840D8E700D90282 /* alThunk.h */; };
-		0388BCEE2840D8E700D90282 /* alEffect.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BCD62840D8E700D90282 /* alEffect.h */; };
-		0388BCEF2840D8E700D90282 /* alListener.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BCD72840D8E700D90282 /* alListener.h */; };
-		0388BCF02840D8E700D90282 /* alu.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BCD82840D8E700D90282 /* alu.h */; };
-		0388BCF12840D8E700D90282 /* alError.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BCD92840D8E700D90282 /* alError.h */; };
-		0388BCF22840D8E700D90282 /* bs2b.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BCDA2840D8E700D90282 /* bs2b.h */; };
-		0388BCF32840D8E700D90282 /* alMain.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BCDB2840D8E700D90282 /* alMain.h */; };
-		0388BCF42840D8E700D90282 /* sample_cvt.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BCDC2840D8E700D90282 /* sample_cvt.h */; };
-		0388BCF52840D8E700D90282 /* alSource.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BCDD2840D8E700D90282 /* alSource.h */; };
-		0388BCF62840D8E700D90282 /* alSource.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BCDE2840D8E700D90282 /* alSource.c */; };
-		0388BCF72840D8E700D90282 /* sample_cvt.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BCDF2840D8E700D90282 /* sample_cvt.c */; };
-		0388BCF82840D8E700D90282 /* alBuffer.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BCE02840D8E700D90282 /* alBuffer.c */; };
-		0388BCF92840D8E700D90282 /* alAuxEffectSlot.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BCE12840D8E700D90282 /* alAuxEffectSlot.c */; };
-		0388BCFA2840D8E700D90282 /* alFilter.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BCE22840D8E700D90282 /* alFilter.c */; };
-		0388BCFB2840D8E700D90282 /* alEffect.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BCE32840D8E700D90282 /* alEffect.c */; };
-		0388BCFC2840D8E700D90282 /* alThunk.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BCE42840D8E700D90282 /* alThunk.c */; };
-		0388BCFD2840D8E700D90282 /* alState.c in Sources */ = {isa = PBXBuildFile; fileRef = 0388BCE52840D8E700D90282 /* alState.c */; };
-		0388BD0E2840F47100D90282 /* align.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BCFF2840F47100D90282 /* align.h */; };
-		0388BD0F2840F47100D90282 /* math_defs.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BD002840F47100D90282 /* math_defs.h */; };
-		0388BD102840F47100D90282 /* efx-creative.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BD022840F47100D90282 /* efx-creative.h */; };
-		0388BD112840F47100D90282 /* al.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BD032840F47100D90282 /* al.h */; };
-		0388BD122840F47100D90282 /* efx.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BD042840F47100D90282 /* efx.h */; };
-		0388BD132840F47100D90282 /* efx-presets.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BD052840F47100D90282 /* efx-presets.h */; };
-		0388BD142840F47100D90282 /* alc.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BD062840F47100D90282 /* alc.h */; };
-		0388BD152840F47100D90282 /* alext.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BD072840F47100D90282 /* alext.h */; };
-		0388BD162840F47100D90282 /* bool.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BD082840F47100D90282 /* bool.h */; };
-		0388BD172840F47100D90282 /* rwlock.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BD092840F47100D90282 /* rwlock.h */; };
-		0388BD182840F47200D90282 /* threads.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BD0A2840F47100D90282 /* threads.h */; };
-		0388BD192840F47200D90282 /* static_assert.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BD0B2840F47100D90282 /* static_assert.h */; };
-		0388BD1A2840F47200D90282 /* uintmap.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BD0C2840F47100D90282 /* uintmap.h */; };
-		0388BD1B2840F47200D90282 /* atomic.h in Headers */ = {isa = PBXBuildFile; fileRef = 0388BD0D2840F47100D90282 /* atomic.h */; };
+		036529E930C2B58B00E080DF /* alext.h in Headers */ = {isa = PBXBuildFile; fileRef = 036529E430C2B58B00E080DF /* alext.h */; };
+		036529EA30C2B58B00E080DF /* efx-presets.h in Headers */ = {isa = PBXBuildFile; fileRef = 036529E730C2B58B00E080DF /* efx-presets.h */; };
+		036529EB30C2B58B00E080DF /* efx.h in Headers */ = {isa = PBXBuildFile; fileRef = 036529E530C2B58B00E080DF /* efx.h */; };
+		036529EC30C2B58B00E080DF /* efx-creative.h in Headers */ = {isa = PBXBuildFile; fileRef = 036529E630C2B58B00E080DF /* efx-creative.h */; };
+		036529ED30C2B58B00E080DF /* al.h in Headers */ = {isa = PBXBuildFile; fileRef = 036529E230C2B58B00E080DF /* al.h */; };
+		036529EE30C2B58B00E080DF /* alc.h in Headers */ = {isa = PBXBuildFile; fileRef = 036529E330C2B58B00E080DF /* alc.h */; };
+		03652C1C30C2BA9B00E080DF /* base.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B0F30C2B86800E080DF /* base.cpp */; };
+		03652C1D30C2BA9B00E080DF /* coreaudio.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B1130C2B86800E080DF /* coreaudio.cpp */; };
+		03652C1E30C2BA9B00E080DF /* loopback.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B1730C2B86800E080DF /* loopback.cpp */; };
+		03652C1F30C2BA9B00E080DF /* null.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B1930C2B86800E080DF /* null.cpp */; };
+		03652C2030C2BA9B00E080DF /* autowah.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B3730C2B86800E080DF /* autowah.cpp */; };
+		03652C2130C2BA9B00E080DF /* chorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B3930C2B86800E080DF /* chorus.cpp */; };
+		03652C2230C2BA9B00E080DF /* compressor.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B3A30C2B86800E080DF /* compressor.cpp */; };
+		03652C2330C2BA9B00E080DF /* convolution.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B3B30C2B86800E080DF /* convolution.cpp */; };
+		03652C2430C2BA9B00E080DF /* dedicated.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B3C30C2B86800E080DF /* dedicated.cpp */; };
+		03652C2530C2BA9B00E080DF /* distortion.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B3D30C2B86800E080DF /* distortion.cpp */; };
+		03652C2630C2BA9B00E080DF /* echo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B3E30C2B86800E080DF /* echo.cpp */; };
+		03652C2730C2BA9B00E080DF /* equalizer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B3F30C2B86800E080DF /* equalizer.cpp */; };
+		03652C2830C2BA9B00E080DF /* fshifter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B4030C2B86800E080DF /* fshifter.cpp */; };
+		03652C2930C2BA9B00E080DF /* modulator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B4130C2B86800E080DF /* modulator.cpp */; };
+		03652C2A30C2BA9B00E080DF /* null.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B4230C2B86800E080DF /* null.cpp */; };
+		03652C2B30C2BA9B00E080DF /* pshifter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B4330C2B86800E080DF /* pshifter.cpp */; };
+		03652C2C30C2BA9B00E080DF /* reverb.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B4430C2B86800E080DF /* reverb.cpp */; };
+		03652C2D30C2BA9B00E080DF /* vmorpher.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B4530C2B86800E080DF /* vmorpher.cpp */; };
+		03652C2E30C2BA9B00E080DF /* alc.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B4730C2B86800E080DF /* alc.cpp */; };
+		03652C2F30C2BA9B00E080DF /* alconfig.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B4930C2B86800E080DF /* alconfig.cpp */; };
+		03652C3030C2BA9B00E080DF /* alu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B4B30C2B86800E080DF /* alu.cpp */; };
+		03652C3130C2BA9B00E080DF /* context.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B4D30C2B86800E080DF /* context.cpp */; };
+		03652C3230C2BA9B00E080DF /* device.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B4F30C2B86800E080DF /* device.cpp */; };
+		03652C3330C2BA9B00E080DF /* panning.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B5130C2B86800E080DF /* panning.cpp */; };
+		03652C3430C2BB7100E080DF /* biquad.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B7930C2B86800E080DF /* biquad.cpp */; };
+		03652C3530C2BB7100E080DF /* nfc.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B7B30C2B86800E080DF /* nfc.cpp */; };
+		03652C3630C2BB7100E080DF /* splitter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B7D30C2B86800E080DF /* splitter.cpp */; };
+		03652C3730C2BB7100E080DF /* mixer_c.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B8230C2B86800E080DF /* mixer_c.cpp */; };
+		03652C3930C2BB7100E080DF /* ambdec.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B8A30C2B86800E080DF /* ambdec.cpp */; };
+		03652C3A30C2BB7100E080DF /* ambidefs.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B8C30C2B86800E080DF /* ambidefs.cpp */; };
+		03652C3B30C2BB7100E080DF /* bformatdec.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B8F30C2B86800E080DF /* bformatdec.cpp */; };
+		03652C3C30C2BB7100E080DF /* bs2b.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B9130C2B86800E080DF /* bs2b.cpp */; };
+		03652C3D30C2BB7100E080DF /* bsinc_tables.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B9430C2B86800E080DF /* bsinc_tables.cpp */; };
+		03652C3E30C2BB7100E080DF /* buffer_storage.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B9630C2B86800E080DF /* buffer_storage.cpp */; };
+		03652C3F30C2BB7100E080DF /* context.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B9930C2B86800E080DF /* context.cpp */; };
+		03652C4030C2BB7100E080DF /* converter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B9B30C2B86800E080DF /* converter.cpp */; };
+		03652C4130C2BB7100E080DF /* cpu_caps.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B9D30C2B86800E080DF /* cpu_caps.cpp */; };
+		03652C4230C2BB7100E080DF /* devformat.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652BA130C2B86800E080DF /* devformat.cpp */; };
+		03652C4330C2BB7100E080DF /* device.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652BA330C2B86800E080DF /* device.cpp */; };
+		03652C4430C2BB7100E080DF /* effectslot.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652BA530C2B86800E080DF /* effectslot.cpp */; };
+		03652C4530C2BB7100E080DF /* except.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652BA730C2B86800E080DF /* except.cpp */; };
+		03652C4630C2BB7100E080DF /* fmt_traits.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652BA930C2B86800E080DF /* fmt_traits.cpp */; };
+		03652C4730C2BB7100E080DF /* fpu_ctrl.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652BAB30C2B86800E080DF /* fpu_ctrl.cpp */; };
+		03652C4830C2BB7100E080DF /* helpers.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652BAE30C2B86800E080DF /* helpers.cpp */; };
+		03652C4930C2BB7100E080DF /* hrtf.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652BB030C2B86800E080DF /* hrtf.cpp */; };
+		03652C4A30C2BB7100E080DF /* logging.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652BB230C2B86800E080DF /* logging.cpp */; };
+		03652C4B30C2BB7100E080DF /* mastering.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652BB430C2B86800E080DF /* mastering.cpp */; };
+		03652C4C30C2BB7100E080DF /* mixer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652BB630C2B86800E080DF /* mixer.cpp */; };
+		03652C4D30C2BB7100E080DF /* uhjfilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652BBB30C2B86800E080DF /* uhjfilter.cpp */; };
+		03652C4F30C2BB7100E080DF /* voice.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652BBE30C2B86800E080DF /* voice.cpp */; };
+		03652C5030C2BBCF00E080DF /* autowah.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AE930C2B83900E080DF /* autowah.cpp */; };
+		03652C5130C2BBCF00E080DF /* chorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AEA30C2B83900E080DF /* chorus.cpp */; };
+		03652C5230C2BBCF00E080DF /* compressor.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AEB30C2B83900E080DF /* compressor.cpp */; };
+		03652C5330C2BBCF00E080DF /* convolution.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AEC30C2B83900E080DF /* convolution.cpp */; };
+		03652C5430C2BBCF00E080DF /* dedicated.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AED30C2B83900E080DF /* dedicated.cpp */; };
+		03652C5530C2BBCF00E080DF /* distortion.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AEE30C2B83900E080DF /* distortion.cpp */; };
+		03652C5630C2BBCF00E080DF /* echo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AEF30C2B83900E080DF /* echo.cpp */; };
+		03652C5830C2BBCF00E080DF /* equalizer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AF230C2B83900E080DF /* equalizer.cpp */; };
+		03652C5930C2BBCF00E080DF /* fshifter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AF330C2B83900E080DF /* fshifter.cpp */; };
+		03652C5A30C2BBCF00E080DF /* modulator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AF430C2B83900E080DF /* modulator.cpp */; };
+		03652C5B30C2BBCF00E080DF /* null.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AF530C2B83900E080DF /* null.cpp */; };
+		03652C5C30C2BBCF00E080DF /* pshifter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AF630C2B83900E080DF /* pshifter.cpp */; };
+		03652C5D30C2BBCF00E080DF /* reverb.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AF730C2B83900E080DF /* reverb.cpp */; };
+		03652C5E30C2BBCF00E080DF /* vmorpher.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AF830C2B83900E080DF /* vmorpher.cpp */; };
+		03652C5F30C2BBCF00E080DF /* auxeffectslot.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AFB30C2B83900E080DF /* auxeffectslot.cpp */; };
+		03652C6030C2BBCF00E080DF /* buffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AFD30C2B83900E080DF /* buffer.cpp */; };
+		03652C6130C2BBCF00E080DF /* effect.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652AFF30C2B83900E080DF /* effect.cpp */; };
+		03652C6230C2BBCF00E080DF /* error.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B0030C2B83900E080DF /* error.cpp */; };
+		03652C6330C2BBCF00E080DF /* event.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B0230C2B83900E080DF /* event.cpp */; };
+		03652C6430C2BBCF00E080DF /* extension.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B0330C2B83900E080DF /* extension.cpp */; };
+		03652C6530C2BBCF00E080DF /* filter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B0530C2B83900E080DF /* filter.cpp */; };
+		03652C6630C2BBCF00E080DF /* listener.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B0730C2B83900E080DF /* listener.cpp */; };
+		03652C6730C2BBCF00E080DF /* source.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B0930C2B83900E080DF /* source.cpp */; };
+		03652C6830C2BBCF00E080DF /* state.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B0A30C2B83900E080DF /* state.cpp */; };
+		03652C6930C2C5E300E080DF /* ringbuffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B6D30C2B86800E080DF /* ringbuffer.cpp */; };
+		03652C6A30C2C61F00E080DF /* polyphase_resampler.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B6A30C2B86800E080DF /* polyphase_resampler.cpp */; };
+		03652C6B30C2C65600E080DF /* alcomplex.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B5630C2B86800E080DF /* alcomplex.cpp */; };
+		03652C6D30C2C65600E080DF /* almalloc.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B5B30C2B86800E080DF /* almalloc.cpp */; };
+		03652C6E30C2C65600E080DF /* alstring.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B6130C2B86800E080DF /* alstring.cpp */; };
+		03652C7030C2C65600E080DF /* strutils.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B6F30C2B86800E080DF /* strutils.cpp */; };
+		03652C7130C2C65600E080DF /* threads.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 03652B7130C2B86800E080DF /* threads.cpp */; };
 		0388BD1D2840F65E00D90282 /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0388BD1C2840F65E00D90282 /* CoreAudio.framework */; };
 		EBADE8812203064F005EF00C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EBADE8802203064F005EF00C /* Foundation.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		0388BC5B2840D8A300D90282 /* ALc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = ALc.c; sourceTree = "<group>"; };
-		0388BC5D2840D8A300D90282 /* mixer.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = mixer.c; sourceTree = "<group>"; };
-		0388BC5E2840D8A300D90282 /* mixer_c.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = mixer_c.c; sourceTree = "<group>"; };
-		0388BC5F2840D8A300D90282 /* mixer_inc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = mixer_inc.c; sourceTree = "<group>"; };
-		0388BC602840D8A300D90282 /* alcConfig.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = alcConfig.c; sourceTree = "<group>"; };
-		0388BC622840D8A300D90282 /* ALu.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = ALu.c; sourceTree = "<group>"; };
-		0388BC632840D8A300D90282 /* hrtf.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = hrtf.h; sourceTree = "<group>"; };
-		0388BC642840D8A300D90282 /* alstring.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = alstring.h; sourceTree = "<group>"; };
-		0388BC652840D8A300D90282 /* bs2b.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = bs2b.c; sourceTree = "<group>"; };
-		0388BC672840D8A300D90282 /* coreaudio.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = coreaudio.c; sourceTree = "<group>"; };
-		0388BC6C2840D8A300D90282 /* base.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = base.c; sourceTree = "<group>"; };
-		0388BC742840D8A300D90282 /* null.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = null.c; sourceTree = "<group>"; };
-		0388BC762840D8A300D90282 /* loopback.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = loopback.c; sourceTree = "<group>"; };
-		0388BC772840D8A300D90282 /* base.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = base.h; sourceTree = "<group>"; };
-		0388BC7A2840D8A300D90282 /* bsinc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = bsinc.c; sourceTree = "<group>"; };
-		0388BC7C2840D8A300D90282 /* helpers.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = helpers.c; sourceTree = "<group>"; };
-		0388BC7D2840D8A300D90282 /* hrtf.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = hrtf.c; sourceTree = "<group>"; };
-		0388BC7E2840D8A300D90282 /* alcRing.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = alcRing.c; sourceTree = "<group>"; };
-		0388BC7F2840D8A300D90282 /* compat.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = compat.h; sourceTree = "<group>"; };
-		0388BC812840D8A300D90282 /* vector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = vector.h; sourceTree = "<group>"; };
-		0388BC832840D8A300D90282 /* autowah.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = autowah.c; sourceTree = "<group>"; };
-		0388BC842840D8A300D90282 /* modulator.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = modulator.c; sourceTree = "<group>"; };
-		0388BC852840D8A300D90282 /* dedicated.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = dedicated.c; sourceTree = "<group>"; };
-		0388BC862840D8A300D90282 /* chorus.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = chorus.c; sourceTree = "<group>"; };
-		0388BC872840D8A300D90282 /* equalizer.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = equalizer.c; sourceTree = "<group>"; };
-		0388BC882840D8A300D90282 /* flanger.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = flanger.c; sourceTree = "<group>"; };
-		0388BC892840D8A300D90282 /* distortion.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = distortion.c; sourceTree = "<group>"; };
-		0388BC8A2840D8A300D90282 /* compressor.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = compressor.c; sourceTree = "<group>"; };
-		0388BC8B2840D8A300D90282 /* reverb.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = reverb.c; sourceTree = "<group>"; };
-		0388BC8C2840D8A300D90282 /* null.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = null.c; sourceTree = "<group>"; };
-		0388BC8D2840D8A300D90282 /* echo.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = echo.c; sourceTree = "<group>"; };
-		0388BC8E2840D8A300D90282 /* panning.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = panning.c; sourceTree = "<group>"; };
-		0388BC8F2840D8A300D90282 /* mixer_defs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mixer_defs.h; sourceTree = "<group>"; };
-		0388BCC42840D8D000D90282 /* uintmap.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = uintmap.c; sourceTree = "<group>"; };
-		0388BCC52840D8D000D90282 /* atomic.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = atomic.c; sourceTree = "<group>"; };
-		0388BCC62840D8D000D90282 /* rwlock.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = rwlock.c; sourceTree = "<group>"; };
-		0388BCC72840D8D000D90282 /* threads.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = threads.c; sourceTree = "<group>"; };
-		0388BCCD2840D8E700D90282 /* alExtension.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = alExtension.c; sourceTree = "<group>"; };
-		0388BCCE2840D8E700D90282 /* alError.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = alError.c; sourceTree = "<group>"; };
-		0388BCCF2840D8E700D90282 /* alListener.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = alListener.c; sourceTree = "<group>"; };
-		0388BCD12840D8E700D90282 /* alAuxEffectSlot.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = alAuxEffectSlot.h; sourceTree = "<group>"; };
-		0388BCD22840D8E700D90282 /* config.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = config.h; sourceTree = "<group>"; };
-		0388BCD32840D8E700D90282 /* alBuffer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = alBuffer.h; sourceTree = "<group>"; };
-		0388BCD42840D8E700D90282 /* alFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = alFilter.h; sourceTree = "<group>"; };
-		0388BCD52840D8E700D90282 /* alThunk.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = alThunk.h; sourceTree = "<group>"; };
-		0388BCD62840D8E700D90282 /* alEffect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = alEffect.h; sourceTree = "<group>"; };
-		0388BCD72840D8E700D90282 /* alListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = alListener.h; sourceTree = "<group>"; };
-		0388BCD82840D8E700D90282 /* alu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = alu.h; sourceTree = "<group>"; };
-		0388BCD92840D8E700D90282 /* alError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = alError.h; sourceTree = "<group>"; };
-		0388BCDA2840D8E700D90282 /* bs2b.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = bs2b.h; sourceTree = "<group>"; };
-		0388BCDB2840D8E700D90282 /* alMain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = alMain.h; sourceTree = "<group>"; };
-		0388BCDC2840D8E700D90282 /* sample_cvt.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sample_cvt.h; sourceTree = "<group>"; };
-		0388BCDD2840D8E700D90282 /* alSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = alSource.h; sourceTree = "<group>"; };
-		0388BCDE2840D8E700D90282 /* alSource.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = alSource.c; sourceTree = "<group>"; };
-		0388BCDF2840D8E700D90282 /* sample_cvt.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = sample_cvt.c; sourceTree = "<group>"; };
-		0388BCE02840D8E700D90282 /* alBuffer.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = alBuffer.c; sourceTree = "<group>"; };
-		0388BCE12840D8E700D90282 /* alAuxEffectSlot.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = alAuxEffectSlot.c; sourceTree = "<group>"; };
-		0388BCE22840D8E700D90282 /* alFilter.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = alFilter.c; sourceTree = "<group>"; };
-		0388BCE32840D8E700D90282 /* alEffect.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = alEffect.c; sourceTree = "<group>"; };
-		0388BCE42840D8E700D90282 /* alThunk.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = alThunk.c; sourceTree = "<group>"; };
-		0388BCE52840D8E700D90282 /* alState.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = alState.c; sourceTree = "<group>"; };
-		0388BCFF2840F47100D90282 /* align.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = align.h; sourceTree = "<group>"; };
-		0388BD002840F47100D90282 /* math_defs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = math_defs.h; sourceTree = "<group>"; };
-		0388BD022840F47100D90282 /* efx-creative.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "efx-creative.h"; sourceTree = "<group>"; };
-		0388BD032840F47100D90282 /* al.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = al.h; sourceTree = "<group>"; };
-		0388BD042840F47100D90282 /* efx.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = efx.h; sourceTree = "<group>"; };
-		0388BD052840F47100D90282 /* efx-presets.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "efx-presets.h"; sourceTree = "<group>"; };
-		0388BD062840F47100D90282 /* alc.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = alc.h; sourceTree = "<group>"; };
-		0388BD072840F47100D90282 /* alext.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = alext.h; sourceTree = "<group>"; };
-		0388BD082840F47100D90282 /* bool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = bool.h; sourceTree = "<group>"; };
-		0388BD092840F47100D90282 /* rwlock.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = rwlock.h; sourceTree = "<group>"; };
-		0388BD0A2840F47100D90282 /* threads.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = threads.h; sourceTree = "<group>"; };
-		0388BD0B2840F47100D90282 /* static_assert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = static_assert.h; sourceTree = "<group>"; };
-		0388BD0C2840F47100D90282 /* uintmap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = uintmap.h; sourceTree = "<group>"; };
-		0388BD0D2840F47100D90282 /* atomic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = atomic.h; sourceTree = "<group>"; };
+		036529E230C2B58B00E080DF /* al.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = al.h; sourceTree = "<group>"; };
+		036529E330C2B58B00E080DF /* alc.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = alc.h; sourceTree = "<group>"; };
+		036529E430C2B58B00E080DF /* alext.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = alext.h; sourceTree = "<group>"; };
+		036529E530C2B58B00E080DF /* efx.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = efx.h; sourceTree = "<group>"; };
+		036529E630C2B58B00E080DF /* efx-creative.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "efx-creative.h"; sourceTree = "<group>"; };
+		036529E730C2B58B00E080DF /* efx-presets.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "efx-presets.h"; sourceTree = "<group>"; };
+		03652AD830C2B83900E080DF /* api.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = api.h; sourceTree = "<group>"; };
+		03652AD930C2B83900E080DF /* api.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = api.cpp; sourceTree = "<group>"; };
+		03652ADA30C2B83900E080DF /* call.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = call.h; sourceTree = "<group>"; };
+		03652ADB30C2B83900E080DF /* call.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = call.cpp; sourceTree = "<group>"; };
+		03652ADC30C2B83900E080DF /* effect.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = effect.h; sourceTree = "<group>"; };
+		03652ADD30C2B83900E080DF /* exception.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = exception.h; sourceTree = "<group>"; };
+		03652ADE30C2B83900E080DF /* exception.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = exception.cpp; sourceTree = "<group>"; };
+		03652ADF30C2B83900E080DF /* fx_slot_index.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = fx_slot_index.h; sourceTree = "<group>"; };
+		03652AE030C2B83900E080DF /* fx_slot_index.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = fx_slot_index.cpp; sourceTree = "<group>"; };
+		03652AE130C2B83900E080DF /* fx_slots.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = fx_slots.h; sourceTree = "<group>"; };
+		03652AE230C2B83900E080DF /* fx_slots.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = fx_slots.cpp; sourceTree = "<group>"; };
+		03652AE330C2B83900E080DF /* globals.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = globals.h; sourceTree = "<group>"; };
+		03652AE430C2B83900E080DF /* globals.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = globals.cpp; sourceTree = "<group>"; };
+		03652AE530C2B83900E080DF /* utils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = utils.h; sourceTree = "<group>"; };
+		03652AE630C2B83900E080DF /* utils.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = utils.cpp; sourceTree = "<group>"; };
+		03652AE730C2B83900E080DF /* x_ram.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = x_ram.h; sourceTree = "<group>"; };
+		03652AE930C2B83900E080DF /* autowah.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = autowah.cpp; sourceTree = "<group>"; };
+		03652AEA30C2B83900E080DF /* chorus.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = chorus.cpp; sourceTree = "<group>"; };
+		03652AEB30C2B83900E080DF /* compressor.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = compressor.cpp; sourceTree = "<group>"; };
+		03652AEC30C2B83900E080DF /* convolution.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = convolution.cpp; sourceTree = "<group>"; };
+		03652AED30C2B83900E080DF /* dedicated.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = dedicated.cpp; sourceTree = "<group>"; };
+		03652AEE30C2B83900E080DF /* distortion.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = distortion.cpp; sourceTree = "<group>"; };
+		03652AEF30C2B83900E080DF /* echo.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = echo.cpp; sourceTree = "<group>"; };
+		03652AF030C2B83900E080DF /* effects.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = effects.h; sourceTree = "<group>"; };
+		03652AF230C2B83900E080DF /* equalizer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = equalizer.cpp; sourceTree = "<group>"; };
+		03652AF330C2B83900E080DF /* fshifter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = fshifter.cpp; sourceTree = "<group>"; };
+		03652AF430C2B83900E080DF /* modulator.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = modulator.cpp; sourceTree = "<group>"; };
+		03652AF530C2B83900E080DF /* null.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = null.cpp; sourceTree = "<group>"; };
+		03652AF630C2B83900E080DF /* pshifter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = pshifter.cpp; sourceTree = "<group>"; };
+		03652AF730C2B83900E080DF /* reverb.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = reverb.cpp; sourceTree = "<group>"; };
+		03652AF830C2B83900E080DF /* vmorpher.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = vmorpher.cpp; sourceTree = "<group>"; };
+		03652AFA30C2B83900E080DF /* auxeffectslot.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = auxeffectslot.h; sourceTree = "<group>"; };
+		03652AFB30C2B83900E080DF /* auxeffectslot.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = auxeffectslot.cpp; sourceTree = "<group>"; };
+		03652AFC30C2B83900E080DF /* buffer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = buffer.h; sourceTree = "<group>"; };
+		03652AFD30C2B83900E080DF /* buffer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = buffer.cpp; sourceTree = "<group>"; };
+		03652AFE30C2B83900E080DF /* effect.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = effect.h; sourceTree = "<group>"; };
+		03652AFF30C2B83900E080DF /* effect.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = effect.cpp; sourceTree = "<group>"; };
+		03652B0030C2B83900E080DF /* error.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = error.cpp; sourceTree = "<group>"; };
+		03652B0130C2B83900E080DF /* event.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = event.h; sourceTree = "<group>"; };
+		03652B0230C2B83900E080DF /* event.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = event.cpp; sourceTree = "<group>"; };
+		03652B0330C2B83900E080DF /* extension.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = extension.cpp; sourceTree = "<group>"; };
+		03652B0430C2B83900E080DF /* filter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = filter.h; sourceTree = "<group>"; };
+		03652B0530C2B83900E080DF /* filter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = filter.cpp; sourceTree = "<group>"; };
+		03652B0630C2B83900E080DF /* listener.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = listener.h; sourceTree = "<group>"; };
+		03652B0730C2B83900E080DF /* listener.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = listener.cpp; sourceTree = "<group>"; };
+		03652B0830C2B83900E080DF /* source.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = source.h; sourceTree = "<group>"; };
+		03652B0930C2B83900E080DF /* source.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = source.cpp; sourceTree = "<group>"; };
+		03652B0A30C2B83900E080DF /* state.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = state.cpp; sourceTree = "<group>"; };
+		03652B0E30C2B86800E080DF /* base.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = base.h; sourceTree = "<group>"; };
+		03652B0F30C2B86800E080DF /* base.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = base.cpp; sourceTree = "<group>"; };
+		03652B1030C2B86800E080DF /* coreaudio.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = coreaudio.h; sourceTree = "<group>"; };
+		03652B1130C2B86800E080DF /* coreaudio.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = coreaudio.cpp; sourceTree = "<group>"; };
+		03652B1630C2B86800E080DF /* loopback.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = loopback.h; sourceTree = "<group>"; };
+		03652B1730C2B86800E080DF /* loopback.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = loopback.cpp; sourceTree = "<group>"; };
+		03652B1830C2B86800E080DF /* null.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = null.h; sourceTree = "<group>"; };
+		03652B1930C2B86800E080DF /* null.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = null.cpp; sourceTree = "<group>"; };
+		03652B3730C2B86800E080DF /* autowah.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = autowah.cpp; sourceTree = "<group>"; };
+		03652B3830C2B86800E080DF /* base.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = base.h; sourceTree = "<group>"; };
+		03652B3930C2B86800E080DF /* chorus.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = chorus.cpp; sourceTree = "<group>"; };
+		03652B3A30C2B86800E080DF /* compressor.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = compressor.cpp; sourceTree = "<group>"; };
+		03652B3B30C2B86800E080DF /* convolution.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = convolution.cpp; sourceTree = "<group>"; };
+		03652B3C30C2B86800E080DF /* dedicated.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = dedicated.cpp; sourceTree = "<group>"; };
+		03652B3D30C2B86800E080DF /* distortion.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = distortion.cpp; sourceTree = "<group>"; };
+		03652B3E30C2B86800E080DF /* echo.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = echo.cpp; sourceTree = "<group>"; };
+		03652B3F30C2B86800E080DF /* equalizer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = equalizer.cpp; sourceTree = "<group>"; };
+		03652B4030C2B86800E080DF /* fshifter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = fshifter.cpp; sourceTree = "<group>"; };
+		03652B4130C2B86800E080DF /* modulator.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = modulator.cpp; sourceTree = "<group>"; };
+		03652B4230C2B86800E080DF /* null.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = null.cpp; sourceTree = "<group>"; };
+		03652B4330C2B86800E080DF /* pshifter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = pshifter.cpp; sourceTree = "<group>"; };
+		03652B4430C2B86800E080DF /* reverb.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = reverb.cpp; sourceTree = "<group>"; };
+		03652B4530C2B86800E080DF /* vmorpher.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = vmorpher.cpp; sourceTree = "<group>"; };
+		03652B4730C2B86800E080DF /* alc.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = alc.cpp; sourceTree = "<group>"; };
+		03652B4830C2B86800E080DF /* alconfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = alconfig.h; sourceTree = "<group>"; };
+		03652B4930C2B86800E080DF /* alconfig.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = alconfig.cpp; sourceTree = "<group>"; };
+		03652B4A30C2B86800E080DF /* alu.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = alu.h; sourceTree = "<group>"; };
+		03652B4B30C2B86800E080DF /* alu.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = alu.cpp; sourceTree = "<group>"; };
+		03652B4C30C2B86800E080DF /* context.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = context.h; sourceTree = "<group>"; };
+		03652B4D30C2B86800E080DF /* context.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = context.cpp; sourceTree = "<group>"; };
+		03652B4E30C2B86800E080DF /* device.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = device.h; sourceTree = "<group>"; };
+		03652B4F30C2B86800E080DF /* device.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = device.cpp; sourceTree = "<group>"; };
+		03652B5030C2B86800E080DF /* inprogext.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = inprogext.h; sourceTree = "<group>"; };
+		03652B5130C2B86800E080DF /* panning.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = panning.cpp; sourceTree = "<group>"; };
+		03652B5330C2B86800E080DF /* albit.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = albit.h; sourceTree = "<group>"; };
+		03652B5430C2B86800E080DF /* albyte.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = albyte.h; sourceTree = "<group>"; };
+		03652B5530C2B86800E080DF /* alcomplex.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = alcomplex.h; sourceTree = "<group>"; };
+		03652B5630C2B86800E080DF /* alcomplex.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = alcomplex.cpp; sourceTree = "<group>"; };
+		03652B5730C2B86800E080DF /* aldeque.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = aldeque.h; sourceTree = "<group>"; };
+		03652B5830C2B86800E080DF /* alfstream.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = alfstream.h; sourceTree = "<group>"; };
+		03652B5A30C2B86800E080DF /* almalloc.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = almalloc.h; sourceTree = "<group>"; };
+		03652B5B30C2B86800E080DF /* almalloc.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = almalloc.cpp; sourceTree = "<group>"; };
+		03652B5C30C2B86800E080DF /* alnumbers.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = alnumbers.h; sourceTree = "<group>"; };
+		03652B5D30C2B86800E080DF /* alnumeric.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = alnumeric.h; sourceTree = "<group>"; };
+		03652B5E30C2B86800E080DF /* aloptional.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = aloptional.h; sourceTree = "<group>"; };
+		03652B5F30C2B86800E080DF /* alspan.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = alspan.h; sourceTree = "<group>"; };
+		03652B6030C2B86800E080DF /* alstring.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = alstring.h; sourceTree = "<group>"; };
+		03652B6130C2B86800E080DF /* alstring.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = alstring.cpp; sourceTree = "<group>"; };
+		03652B6230C2B86800E080DF /* atomic.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = atomic.h; sourceTree = "<group>"; };
+		03652B6330C2B86800E080DF /* comptr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = comptr.h; sourceTree = "<group>"; };
+		03652B6430C2B86800E080DF /* dynload.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = dynload.h; sourceTree = "<group>"; };
+		03652B6630C2B86800E080DF /* intrusive_ptr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = intrusive_ptr.h; sourceTree = "<group>"; };
+		03652B6730C2B86800E080DF /* opthelpers.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = opthelpers.h; sourceTree = "<group>"; };
+		03652B6830C2B86800E080DF /* phase_shifter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = phase_shifter.h; sourceTree = "<group>"; };
+		03652B6930C2B86800E080DF /* polyphase_resampler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = polyphase_resampler.h; sourceTree = "<group>"; };
+		03652B6A30C2B86800E080DF /* polyphase_resampler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = polyphase_resampler.cpp; sourceTree = "<group>"; };
+		03652B6B30C2B86800E080DF /* pragmadefs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = pragmadefs.h; sourceTree = "<group>"; };
+		03652B6C30C2B86800E080DF /* ringbuffer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ringbuffer.h; sourceTree = "<group>"; };
+		03652B6D30C2B86800E080DF /* ringbuffer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ringbuffer.cpp; sourceTree = "<group>"; };
+		03652B6E30C2B86800E080DF /* strutils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = strutils.h; sourceTree = "<group>"; };
+		03652B6F30C2B86800E080DF /* strutils.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = strutils.cpp; sourceTree = "<group>"; };
+		03652B7030C2B86800E080DF /* threads.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = threads.h; sourceTree = "<group>"; };
+		03652B7130C2B86800E080DF /* threads.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = threads.cpp; sourceTree = "<group>"; };
+		03652B7230C2B86800E080DF /* vecmat.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = vecmat.h; sourceTree = "<group>"; };
+		03652B7330C2B86800E080DF /* vector.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = vector.h; sourceTree = "<group>"; };
+		03652B7430C2B86800E080DF /* win_main_utf8.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = win_main_utf8.h; sourceTree = "<group>"; };
+		03652B7630C2B86800E080DF /* base.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = base.h; sourceTree = "<group>"; };
+		03652B7830C2B86800E080DF /* biquad.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = biquad.h; sourceTree = "<group>"; };
+		03652B7930C2B86800E080DF /* biquad.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = biquad.cpp; sourceTree = "<group>"; };
+		03652B7A30C2B86800E080DF /* nfc.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = nfc.h; sourceTree = "<group>"; };
+		03652B7B30C2B86800E080DF /* nfc.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nfc.cpp; sourceTree = "<group>"; };
+		03652B7C30C2B86800E080DF /* splitter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = splitter.h; sourceTree = "<group>"; };
+		03652B7D30C2B86800E080DF /* splitter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = splitter.cpp; sourceTree = "<group>"; };
+		03652B7F30C2B86800E080DF /* defs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = defs.h; sourceTree = "<group>"; };
+		03652B8030C2B86800E080DF /* hrtfbase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = hrtfbase.h; sourceTree = "<group>"; };
+		03652B8130C2B86800E080DF /* hrtfdefs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = hrtfdefs.h; sourceTree = "<group>"; };
+		03652B8230C2B86800E080DF /* mixer_c.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = mixer_c.cpp; sourceTree = "<group>"; };
+		03652B8930C2B86800E080DF /* ambdec.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ambdec.h; sourceTree = "<group>"; };
+		03652B8A30C2B86800E080DF /* ambdec.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ambdec.cpp; sourceTree = "<group>"; };
+		03652B8B30C2B86800E080DF /* ambidefs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ambidefs.h; sourceTree = "<group>"; };
+		03652B8C30C2B86800E080DF /* ambidefs.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ambidefs.cpp; sourceTree = "<group>"; };
+		03652B8D30C2B86800E080DF /* async_event.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = async_event.h; sourceTree = "<group>"; };
+		03652B8E30C2B86800E080DF /* bformatdec.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bformatdec.h; sourceTree = "<group>"; };
+		03652B8F30C2B86800E080DF /* bformatdec.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = bformatdec.cpp; sourceTree = "<group>"; };
+		03652B9030C2B86800E080DF /* bs2b.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bs2b.h; sourceTree = "<group>"; };
+		03652B9130C2B86800E080DF /* bs2b.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = bs2b.cpp; sourceTree = "<group>"; };
+		03652B9230C2B86800E080DF /* bsinc_defs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bsinc_defs.h; sourceTree = "<group>"; };
+		03652B9330C2B86800E080DF /* bsinc_tables.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bsinc_tables.h; sourceTree = "<group>"; };
+		03652B9430C2B86800E080DF /* bsinc_tables.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = bsinc_tables.cpp; sourceTree = "<group>"; };
+		03652B9530C2B86800E080DF /* buffer_storage.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = buffer_storage.h; sourceTree = "<group>"; };
+		03652B9630C2B86800E080DF /* buffer_storage.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = buffer_storage.cpp; sourceTree = "<group>"; };
+		03652B9730C2B86800E080DF /* bufferline.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bufferline.h; sourceTree = "<group>"; };
+		03652B9830C2B86800E080DF /* context.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = context.h; sourceTree = "<group>"; };
+		03652B9930C2B86800E080DF /* context.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = context.cpp; sourceTree = "<group>"; };
+		03652B9A30C2B86800E080DF /* converter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = converter.h; sourceTree = "<group>"; };
+		03652B9B30C2B86800E080DF /* converter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = converter.cpp; sourceTree = "<group>"; };
+		03652B9C30C2B86800E080DF /* cpu_caps.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = cpu_caps.h; sourceTree = "<group>"; };
+		03652B9D30C2B86800E080DF /* cpu_caps.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = cpu_caps.cpp; sourceTree = "<group>"; };
+		03652B9E30C2B86800E080DF /* dbus_wrap.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = dbus_wrap.h; sourceTree = "<group>"; };
+		03652B9F30C2B86800E080DF /* dbus_wrap.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = dbus_wrap.cpp; sourceTree = "<group>"; };
+		03652BA030C2B86800E080DF /* devformat.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = devformat.h; sourceTree = "<group>"; };
+		03652BA130C2B86800E080DF /* devformat.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = devformat.cpp; sourceTree = "<group>"; };
+		03652BA230C2B86800E080DF /* device.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = device.h; sourceTree = "<group>"; };
+		03652BA330C2B86800E080DF /* device.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = device.cpp; sourceTree = "<group>"; };
+		03652BA430C2B86800E080DF /* effectslot.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = effectslot.h; sourceTree = "<group>"; };
+		03652BA530C2B86800E080DF /* effectslot.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = effectslot.cpp; sourceTree = "<group>"; };
+		03652BA630C2B86800E080DF /* except.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = except.h; sourceTree = "<group>"; };
+		03652BA730C2B86800E080DF /* except.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = except.cpp; sourceTree = "<group>"; };
+		03652BA830C2B86800E080DF /* fmt_traits.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = fmt_traits.h; sourceTree = "<group>"; };
+		03652BA930C2B86800E080DF /* fmt_traits.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = fmt_traits.cpp; sourceTree = "<group>"; };
+		03652BAA30C2B86800E080DF /* fpu_ctrl.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = fpu_ctrl.h; sourceTree = "<group>"; };
+		03652BAB30C2B86800E080DF /* fpu_ctrl.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = fpu_ctrl.cpp; sourceTree = "<group>"; };
+		03652BAC30C2B86800E080DF /* front_stablizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = front_stablizer.h; sourceTree = "<group>"; };
+		03652BAD30C2B86800E080DF /* helpers.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = helpers.h; sourceTree = "<group>"; };
+		03652BAE30C2B86800E080DF /* helpers.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = helpers.cpp; sourceTree = "<group>"; };
+		03652BAF30C2B86800E080DF /* hrtf.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = hrtf.h; sourceTree = "<group>"; };
+		03652BB030C2B86800E080DF /* hrtf.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = hrtf.cpp; sourceTree = "<group>"; };
+		03652BB130C2B86800E080DF /* logging.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = logging.h; sourceTree = "<group>"; };
+		03652BB230C2B86800E080DF /* logging.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = logging.cpp; sourceTree = "<group>"; };
+		03652BB330C2B86800E080DF /* mastering.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mastering.h; sourceTree = "<group>"; };
+		03652BB430C2B86800E080DF /* mastering.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = mastering.cpp; sourceTree = "<group>"; };
+		03652BB530C2B86800E080DF /* mixer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mixer.h; sourceTree = "<group>"; };
+		03652BB630C2B86800E080DF /* mixer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = mixer.cpp; sourceTree = "<group>"; };
+		03652BB730C2B86800E080DF /* resampler_limits.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resampler_limits.h; sourceTree = "<group>"; };
+		03652BB830C2B86800E080DF /* rtkit.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = rtkit.h; sourceTree = "<group>"; };
+		03652BB930C2B86800E080DF /* rtkit.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = rtkit.cpp; sourceTree = "<group>"; };
+		03652BBA30C2B86800E080DF /* uhjfilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = uhjfilter.h; sourceTree = "<group>"; };
+		03652BBB30C2B86800E080DF /* uhjfilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = uhjfilter.cpp; sourceTree = "<group>"; };
+		03652BBD30C2B86800E080DF /* voice.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = voice.h; sourceTree = "<group>"; };
+		03652BBE30C2B86800E080DF /* voice.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = voice.cpp; sourceTree = "<group>"; };
+		03652BBF30C2B86800E080DF /* voice_change.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = voice_change.h; sourceTree = "<group>"; };
 		0388BD1C2840F65E00D90282 /* CoreAudio.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudio.framework; path = System/Library/Frameworks/CoreAudio.framework; sourceTree = SDKROOT; };
 		5F0CD75D15BAFADE00479287 /* libopenal.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libopenal.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		EBADE8802203064F005EF00C /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.14.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
@@ -182,152 +304,303 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		0388BC5A2840D8A300D90282 /* Alc */ = {
+		036529E830C2B58B00E080DF /* AL */ = {
 			isa = PBXGroup;
 			children = (
-				0388BC5B2840D8A300D90282 /* ALc.c */,
-				0388BC5D2840D8A300D90282 /* mixer.c */,
-				0388BC5E2840D8A300D90282 /* mixer_c.c */,
-				0388BC5F2840D8A300D90282 /* mixer_inc.c */,
-				0388BC602840D8A300D90282 /* alcConfig.c */,
-				0388BC622840D8A300D90282 /* ALu.c */,
-				0388BC632840D8A300D90282 /* hrtf.h */,
-				0388BC642840D8A300D90282 /* alstring.h */,
-				0388BC652840D8A300D90282 /* bs2b.c */,
-				0388BC662840D8A300D90282 /* backends */,
-				0388BC7A2840D8A300D90282 /* bsinc.c */,
-				0388BC7C2840D8A300D90282 /* helpers.c */,
-				0388BC7D2840D8A300D90282 /* hrtf.c */,
-				0388BC7E2840D8A300D90282 /* alcRing.c */,
-				0388BC7F2840D8A300D90282 /* compat.h */,
-				0388BC812840D8A300D90282 /* vector.h */,
-				0388BC822840D8A300D90282 /* effects */,
-				0388BC8E2840D8A300D90282 /* panning.c */,
-				0388BC8F2840D8A300D90282 /* mixer_defs.h */,
+				036529E230C2B58B00E080DF /* al.h */,
+				036529E330C2B58B00E080DF /* alc.h */,
+				036529E430C2B58B00E080DF /* alext.h */,
+				036529E530C2B58B00E080DF /* efx.h */,
+				036529E630C2B58B00E080DF /* efx-creative.h */,
+				036529E730C2B58B00E080DF /* efx-presets.h */,
 			);
-			name = Alc;
-			path = "../../libgid/external/openal-soft-1.17.2/Alc";
+			path = AL;
 			sourceTree = "<group>";
 		};
-		0388BC662840D8A300D90282 /* backends */ = {
+		03652AE830C2B83900E080DF /* eax */ = {
 			isa = PBXGroup;
 			children = (
-				0388BC672840D8A300D90282 /* coreaudio.c */,
-				0388BC6C2840D8A300D90282 /* base.c */,
-				0388BC742840D8A300D90282 /* null.c */,
-				0388BC762840D8A300D90282 /* loopback.c */,
-				0388BC772840D8A300D90282 /* base.h */,
+				03652AD830C2B83900E080DF /* api.h */,
+				03652AD930C2B83900E080DF /* api.cpp */,
+				03652ADA30C2B83900E080DF /* call.h */,
+				03652ADB30C2B83900E080DF /* call.cpp */,
+				03652ADC30C2B83900E080DF /* effect.h */,
+				03652ADD30C2B83900E080DF /* exception.h */,
+				03652ADE30C2B83900E080DF /* exception.cpp */,
+				03652ADF30C2B83900E080DF /* fx_slot_index.h */,
+				03652AE030C2B83900E080DF /* fx_slot_index.cpp */,
+				03652AE130C2B83900E080DF /* fx_slots.h */,
+				03652AE230C2B83900E080DF /* fx_slots.cpp */,
+				03652AE330C2B83900E080DF /* globals.h */,
+				03652AE430C2B83900E080DF /* globals.cpp */,
+				03652AE530C2B83900E080DF /* utils.h */,
+				03652AE630C2B83900E080DF /* utils.cpp */,
+				03652AE730C2B83900E080DF /* x_ram.h */,
 			);
-			path = backends;
+			path = eax;
 			sourceTree = "<group>";
 		};
-		0388BC822840D8A300D90282 /* effects */ = {
+		03652AF930C2B83900E080DF /* effects */ = {
 			isa = PBXGroup;
 			children = (
-				0388BC832840D8A300D90282 /* autowah.c */,
-				0388BC842840D8A300D90282 /* modulator.c */,
-				0388BC852840D8A300D90282 /* dedicated.c */,
-				0388BC862840D8A300D90282 /* chorus.c */,
-				0388BC872840D8A300D90282 /* equalizer.c */,
-				0388BC882840D8A300D90282 /* flanger.c */,
-				0388BC892840D8A300D90282 /* distortion.c */,
-				0388BC8A2840D8A300D90282 /* compressor.c */,
-				0388BC8B2840D8A300D90282 /* reverb.c */,
-				0388BC8C2840D8A300D90282 /* null.c */,
-				0388BC8D2840D8A300D90282 /* echo.c */,
+				03652AE930C2B83900E080DF /* autowah.cpp */,
+				03652AEA30C2B83900E080DF /* chorus.cpp */,
+				03652AEB30C2B83900E080DF /* compressor.cpp */,
+				03652AEC30C2B83900E080DF /* convolution.cpp */,
+				03652AED30C2B83900E080DF /* dedicated.cpp */,
+				03652AEE30C2B83900E080DF /* distortion.cpp */,
+				03652AEF30C2B83900E080DF /* echo.cpp */,
+				03652AF030C2B83900E080DF /* effects.h */,
+				03652AF230C2B83900E080DF /* equalizer.cpp */,
+				03652AF330C2B83900E080DF /* fshifter.cpp */,
+				03652AF430C2B83900E080DF /* modulator.cpp */,
+				03652AF530C2B83900E080DF /* null.cpp */,
+				03652AF630C2B83900E080DF /* pshifter.cpp */,
+				03652AF730C2B83900E080DF /* reverb.cpp */,
+				03652AF830C2B83900E080DF /* vmorpher.cpp */,
 			);
 			path = effects;
 			sourceTree = "<group>";
 		};
-		0388BCC32840D8D000D90282 /* common */ = {
+		03652B0B30C2B83900E080DF /* al */ = {
 			isa = PBXGroup;
 			children = (
-				0388BCC42840D8D000D90282 /* uintmap.c */,
-				0388BCC52840D8D000D90282 /* atomic.c */,
-				0388BCC62840D8D000D90282 /* rwlock.c */,
-				0388BCC72840D8D000D90282 /* threads.c */,
+				03652AE830C2B83900E080DF /* eax */,
+				03652AF930C2B83900E080DF /* effects */,
+				03652AFA30C2B83900E080DF /* auxeffectslot.h */,
+				03652AFB30C2B83900E080DF /* auxeffectslot.cpp */,
+				03652AFC30C2B83900E080DF /* buffer.h */,
+				03652AFD30C2B83900E080DF /* buffer.cpp */,
+				03652AFE30C2B83900E080DF /* effect.h */,
+				03652AFF30C2B83900E080DF /* effect.cpp */,
+				03652B0030C2B83900E080DF /* error.cpp */,
+				03652B0130C2B83900E080DF /* event.h */,
+				03652B0230C2B83900E080DF /* event.cpp */,
+				03652B0330C2B83900E080DF /* extension.cpp */,
+				03652B0430C2B83900E080DF /* filter.h */,
+				03652B0530C2B83900E080DF /* filter.cpp */,
+				03652B0630C2B83900E080DF /* listener.h */,
+				03652B0730C2B83900E080DF /* listener.cpp */,
+				03652B0830C2B83900E080DF /* source.h */,
+				03652B0930C2B83900E080DF /* source.cpp */,
+				03652B0A30C2B83900E080DF /* state.cpp */,
+			);
+			name = al;
+			path = "/Users/nico/git/gideros/libgid/external/openal-soft/al";
+			sourceTree = "<absolute>";
+		};
+		03652B3630C2B86800E080DF /* backends */ = {
+			isa = PBXGroup;
+			children = (
+				03652B0E30C2B86800E080DF /* base.h */,
+				03652B0F30C2B86800E080DF /* base.cpp */,
+				03652B1030C2B86800E080DF /* coreaudio.h */,
+				03652B1130C2B86800E080DF /* coreaudio.cpp */,
+				03652B1630C2B86800E080DF /* loopback.h */,
+				03652B1730C2B86800E080DF /* loopback.cpp */,
+				03652B1830C2B86800E080DF /* null.h */,
+				03652B1930C2B86800E080DF /* null.cpp */,
+			);
+			path = backends;
+			sourceTree = "<group>";
+		};
+		03652B4630C2B86800E080DF /* effects */ = {
+			isa = PBXGroup;
+			children = (
+				03652B3730C2B86800E080DF /* autowah.cpp */,
+				03652B3830C2B86800E080DF /* base.h */,
+				03652B3930C2B86800E080DF /* chorus.cpp */,
+				03652B3A30C2B86800E080DF /* compressor.cpp */,
+				03652B3B30C2B86800E080DF /* convolution.cpp */,
+				03652B3C30C2B86800E080DF /* dedicated.cpp */,
+				03652B3D30C2B86800E080DF /* distortion.cpp */,
+				03652B3E30C2B86800E080DF /* echo.cpp */,
+				03652B3F30C2B86800E080DF /* equalizer.cpp */,
+				03652B4030C2B86800E080DF /* fshifter.cpp */,
+				03652B4130C2B86800E080DF /* modulator.cpp */,
+				03652B4230C2B86800E080DF /* null.cpp */,
+				03652B4330C2B86800E080DF /* pshifter.cpp */,
+				03652B4430C2B86800E080DF /* reverb.cpp */,
+				03652B4530C2B86800E080DF /* vmorpher.cpp */,
+			);
+			path = effects;
+			sourceTree = "<group>";
+		};
+		03652B5230C2B86800E080DF /* alc */ = {
+			isa = PBXGroup;
+			children = (
+				03652B3630C2B86800E080DF /* backends */,
+				03652B4630C2B86800E080DF /* effects */,
+				03652B4730C2B86800E080DF /* alc.cpp */,
+				03652B4830C2B86800E080DF /* alconfig.h */,
+				03652B4930C2B86800E080DF /* alconfig.cpp */,
+				03652B4A30C2B86800E080DF /* alu.h */,
+				03652B4B30C2B86800E080DF /* alu.cpp */,
+				03652B4C30C2B86800E080DF /* context.h */,
+				03652B4D30C2B86800E080DF /* context.cpp */,
+				03652B4E30C2B86800E080DF /* device.h */,
+				03652B4F30C2B86800E080DF /* device.cpp */,
+				03652B5030C2B86800E080DF /* inprogext.h */,
+				03652B5130C2B86800E080DF /* panning.cpp */,
+			);
+			name = alc;
+			path = "/Users/nico/git/gideros/libgid/external/openal-soft/alc";
+			sourceTree = "<absolute>";
+		};
+		03652B7530C2B86800E080DF /* common */ = {
+			isa = PBXGroup;
+			children = (
+				03652B5330C2B86800E080DF /* albit.h */,
+				03652B5430C2B86800E080DF /* albyte.h */,
+				03652B5530C2B86800E080DF /* alcomplex.h */,
+				03652B5630C2B86800E080DF /* alcomplex.cpp */,
+				03652B5730C2B86800E080DF /* aldeque.h */,
+				03652B5830C2B86800E080DF /* alfstream.h */,
+				03652B5A30C2B86800E080DF /* almalloc.h */,
+				03652B5B30C2B86800E080DF /* almalloc.cpp */,
+				03652B5C30C2B86800E080DF /* alnumbers.h */,
+				03652B5D30C2B86800E080DF /* alnumeric.h */,
+				03652B5E30C2B86800E080DF /* aloptional.h */,
+				03652B5F30C2B86800E080DF /* alspan.h */,
+				03652B6030C2B86800E080DF /* alstring.h */,
+				03652B6130C2B86800E080DF /* alstring.cpp */,
+				03652B6230C2B86800E080DF /* atomic.h */,
+				03652B6330C2B86800E080DF /* comptr.h */,
+				03652B6430C2B86800E080DF /* dynload.h */,
+				03652B6630C2B86800E080DF /* intrusive_ptr.h */,
+				03652B6730C2B86800E080DF /* opthelpers.h */,
+				03652B6830C2B86800E080DF /* phase_shifter.h */,
+				03652B6930C2B86800E080DF /* polyphase_resampler.h */,
+				03652B6A30C2B86800E080DF /* polyphase_resampler.cpp */,
+				03652B6B30C2B86800E080DF /* pragmadefs.h */,
+				03652B6C30C2B86800E080DF /* ringbuffer.h */,
+				03652B6D30C2B86800E080DF /* ringbuffer.cpp */,
+				03652B6E30C2B86800E080DF /* strutils.h */,
+				03652B6F30C2B86800E080DF /* strutils.cpp */,
+				03652B7030C2B86800E080DF /* threads.h */,
+				03652B7130C2B86800E080DF /* threads.cpp */,
+				03652B7230C2B86800E080DF /* vecmat.h */,
+				03652B7330C2B86800E080DF /* vector.h */,
+				03652B7430C2B86800E080DF /* win_main_utf8.h */,
 			);
 			name = common;
-			path = "../../libgid/external/openal-soft-1.17.2/common";
-			sourceTree = "<group>";
+			path = "/Users/nico/git/gideros/libgid/external/openal-soft/common";
+			sourceTree = "<absolute>";
 		};
-		0388BCCC2840D8E700D90282 /* OpenAL32 */ = {
+		03652B7730C2B86800E080DF /* effects */ = {
 			isa = PBXGroup;
 			children = (
-				0388BCCD2840D8E700D90282 /* alExtension.c */,
-				0388BCCE2840D8E700D90282 /* alError.c */,
-				0388BCCF2840D8E700D90282 /* alListener.c */,
-				0388BCD02840D8E700D90282 /* Include */,
-				0388BCDE2840D8E700D90282 /* alSource.c */,
-				0388BCDF2840D8E700D90282 /* sample_cvt.c */,
-				0388BCE02840D8E700D90282 /* alBuffer.c */,
-				0388BCE12840D8E700D90282 /* alAuxEffectSlot.c */,
-				0388BCE22840D8E700D90282 /* alFilter.c */,
-				0388BCE32840D8E700D90282 /* alEffect.c */,
-				0388BCE42840D8E700D90282 /* alThunk.c */,
-				0388BCE52840D8E700D90282 /* alState.c */,
+				03652B7630C2B86800E080DF /* base.h */,
 			);
-			name = OpenAL32;
-			path = "../../libgid/external/openal-soft-1.17.2/OpenAL32";
+			path = effects;
 			sourceTree = "<group>";
 		};
-		0388BCD02840D8E700D90282 /* Include */ = {
+		03652B7E30C2B86800E080DF /* filters */ = {
 			isa = PBXGroup;
 			children = (
-				0388BCD12840D8E700D90282 /* alAuxEffectSlot.h */,
-				0388BCD22840D8E700D90282 /* config.h */,
-				0388BCD32840D8E700D90282 /* alBuffer.h */,
-				0388BCD42840D8E700D90282 /* alFilter.h */,
-				0388BCD52840D8E700D90282 /* alThunk.h */,
-				0388BCD62840D8E700D90282 /* alEffect.h */,
-				0388BCD72840D8E700D90282 /* alListener.h */,
-				0388BCD82840D8E700D90282 /* alu.h */,
-				0388BCD92840D8E700D90282 /* alError.h */,
-				0388BCDA2840D8E700D90282 /* bs2b.h */,
-				0388BCDB2840D8E700D90282 /* alMain.h */,
-				0388BCDC2840D8E700D90282 /* sample_cvt.h */,
-				0388BCDD2840D8E700D90282 /* alSource.h */,
+				03652B7830C2B86800E080DF /* biquad.h */,
+				03652B7930C2B86800E080DF /* biquad.cpp */,
+				03652B7A30C2B86800E080DF /* nfc.h */,
+				03652B7B30C2B86800E080DF /* nfc.cpp */,
+				03652B7C30C2B86800E080DF /* splitter.h */,
+				03652B7D30C2B86800E080DF /* splitter.cpp */,
 			);
-			path = Include;
+			path = filters;
 			sourceTree = "<group>";
+		};
+		03652B8830C2B86800E080DF /* mixer */ = {
+			isa = PBXGroup;
+			children = (
+				03652B7F30C2B86800E080DF /* defs.h */,
+				03652B8030C2B86800E080DF /* hrtfbase.h */,
+				03652B8130C2B86800E080DF /* hrtfdefs.h */,
+				03652B8230C2B86800E080DF /* mixer_c.cpp */,
+			);
+			path = mixer;
+			sourceTree = "<group>";
+		};
+		03652BC030C2B86800E080DF /* core */ = {
+			isa = PBXGroup;
+			children = (
+				03652B7730C2B86800E080DF /* effects */,
+				03652B7E30C2B86800E080DF /* filters */,
+				03652B8830C2B86800E080DF /* mixer */,
+				03652B8930C2B86800E080DF /* ambdec.h */,
+				03652B8A30C2B86800E080DF /* ambdec.cpp */,
+				03652B8B30C2B86800E080DF /* ambidefs.h */,
+				03652B8C30C2B86800E080DF /* ambidefs.cpp */,
+				03652B8D30C2B86800E080DF /* async_event.h */,
+				03652B8E30C2B86800E080DF /* bformatdec.h */,
+				03652B8F30C2B86800E080DF /* bformatdec.cpp */,
+				03652B9030C2B86800E080DF /* bs2b.h */,
+				03652B9130C2B86800E080DF /* bs2b.cpp */,
+				03652B9230C2B86800E080DF /* bsinc_defs.h */,
+				03652B9330C2B86800E080DF /* bsinc_tables.h */,
+				03652B9430C2B86800E080DF /* bsinc_tables.cpp */,
+				03652B9530C2B86800E080DF /* buffer_storage.h */,
+				03652B9630C2B86800E080DF /* buffer_storage.cpp */,
+				03652B9730C2B86800E080DF /* bufferline.h */,
+				03652B9830C2B86800E080DF /* context.h */,
+				03652B9930C2B86800E080DF /* context.cpp */,
+				03652B9A30C2B86800E080DF /* converter.h */,
+				03652B9B30C2B86800E080DF /* converter.cpp */,
+				03652B9C30C2B86800E080DF /* cpu_caps.h */,
+				03652B9D30C2B86800E080DF /* cpu_caps.cpp */,
+				03652B9E30C2B86800E080DF /* dbus_wrap.h */,
+				03652B9F30C2B86800E080DF /* dbus_wrap.cpp */,
+				03652BA030C2B86800E080DF /* devformat.h */,
+				03652BA130C2B86800E080DF /* devformat.cpp */,
+				03652BA230C2B86800E080DF /* device.h */,
+				03652BA330C2B86800E080DF /* device.cpp */,
+				03652BA430C2B86800E080DF /* effectslot.h */,
+				03652BA530C2B86800E080DF /* effectslot.cpp */,
+				03652BA630C2B86800E080DF /* except.h */,
+				03652BA730C2B86800E080DF /* except.cpp */,
+				03652BA830C2B86800E080DF /* fmt_traits.h */,
+				03652BA930C2B86800E080DF /* fmt_traits.cpp */,
+				03652BAA30C2B86800E080DF /* fpu_ctrl.h */,
+				03652BAB30C2B86800E080DF /* fpu_ctrl.cpp */,
+				03652BAC30C2B86800E080DF /* front_stablizer.h */,
+				03652BAD30C2B86800E080DF /* helpers.h */,
+				03652BAE30C2B86800E080DF /* helpers.cpp */,
+				03652BAF30C2B86800E080DF /* hrtf.h */,
+				03652BB030C2B86800E080DF /* hrtf.cpp */,
+				03652BB130C2B86800E080DF /* logging.h */,
+				03652BB230C2B86800E080DF /* logging.cpp */,
+				03652BB330C2B86800E080DF /* mastering.h */,
+				03652BB430C2B86800E080DF /* mastering.cpp */,
+				03652BB530C2B86800E080DF /* mixer.h */,
+				03652BB630C2B86800E080DF /* mixer.cpp */,
+				03652BB730C2B86800E080DF /* resampler_limits.h */,
+				03652BB830C2B86800E080DF /* rtkit.h */,
+				03652BB930C2B86800E080DF /* rtkit.cpp */,
+				03652BBA30C2B86800E080DF /* uhjfilter.h */,
+				03652BBB30C2B86800E080DF /* uhjfilter.cpp */,
+				03652BBD30C2B86800E080DF /* voice.h */,
+				03652BBE30C2B86800E080DF /* voice.cpp */,
+				03652BBF30C2B86800E080DF /* voice_change.h */,
+			);
+			name = core;
+			path = "/Users/nico/git/gideros/libgid/external/openal-soft/core";
+			sourceTree = "<absolute>";
 		};
 		0388BCFE2840F47100D90282 /* include */ = {
 			isa = PBXGroup;
 			children = (
-				0388BCFF2840F47100D90282 /* align.h */,
-				0388BD002840F47100D90282 /* math_defs.h */,
-				0388BD012840F47100D90282 /* AL */,
-				0388BD082840F47100D90282 /* bool.h */,
-				0388BD092840F47100D90282 /* rwlock.h */,
-				0388BD0A2840F47100D90282 /* threads.h */,
-				0388BD0B2840F47100D90282 /* static_assert.h */,
-				0388BD0C2840F47100D90282 /* uintmap.h */,
-				0388BD0D2840F47100D90282 /* atomic.h */,
+				036529E830C2B58B00E080DF /* AL */,
 			);
 			name = include;
-			path = "../../libgid/external/openal-soft-1.17.2/include";
-			sourceTree = "<group>";
-		};
-		0388BD012840F47100D90282 /* AL */ = {
-			isa = PBXGroup;
-			children = (
-				0388BD022840F47100D90282 /* efx-creative.h */,
-				0388BD032840F47100D90282 /* al.h */,
-				0388BD042840F47100D90282 /* efx.h */,
-				0388BD052840F47100D90282 /* efx-presets.h */,
-				0388BD062840F47100D90282 /* alc.h */,
-				0388BD072840F47100D90282 /* alext.h */,
-			);
-			path = AL;
+			path = "../../libgid/external/openal-soft/include";
 			sourceTree = "<group>";
 		};
 		5F0CD75215BAFADE00479287 = {
 			isa = PBXGroup;
 			children = (
+				03652B5230C2B86800E080DF /* alc */,
+				03652B7530C2B86800E080DF /* common */,
+				03652BC030C2B86800E080DF /* core */,
+				03652B0B30C2B83900E080DF /* al */,
 				0388BCFE2840F47100D90282 /* include */,
-				0388BCCC2840D8E700D90282 /* OpenAL32 */,
-				0388BCC32840D8D000D90282 /* common */,
-				0388BC5A2840D8A300D90282 /* Alc */,
 				5F0CD75F15BAFADE00479287 /* Frameworks */,
 				5F0CD75E15BAFADE00479287 /* Products */,
 			);
@@ -359,39 +632,12 @@
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0388BD112840F47100D90282 /* al.h in Headers */,
-				0388BCF32840D8E700D90282 /* alMain.h in Headers */,
-				0388BD192840F47200D90282 /* static_assert.h in Headers */,
-				0388BC992840D8A300D90282 /* alstring.h in Headers */,
-				0388BCF42840D8E700D90282 /* sample_cvt.h in Headers */,
-				0388BC982840D8A300D90282 /* hrtf.h in Headers */,
-				0388BCF12840D8E700D90282 /* alError.h in Headers */,
-				0388BD122840F47100D90282 /* efx.h in Headers */,
-				0388BCB32840D8A300D90282 /* compat.h in Headers */,
-				0388BD182840F47200D90282 /* threads.h in Headers */,
-				0388BCEB2840D8E700D90282 /* alBuffer.h in Headers */,
-				0388BCF22840D8E700D90282 /* bs2b.h in Headers */,
-				0388BCB52840D8A300D90282 /* vector.h in Headers */,
-				0388BCEA2840D8E700D90282 /* config.h in Headers */,
-				0388BCF52840D8E700D90282 /* alSource.h in Headers */,
-				0388BCEE2840D8E700D90282 /* alEffect.h in Headers */,
-				0388BCC22840D8A300D90282 /* mixer_defs.h in Headers */,
-				0388BD102840F47100D90282 /* efx-creative.h in Headers */,
-				0388BD172840F47100D90282 /* rwlock.h in Headers */,
-				0388BCEC2840D8E700D90282 /* alFilter.h in Headers */,
-				0388BCAB2840D8A300D90282 /* base.h in Headers */,
-				0388BD1B2840F47200D90282 /* atomic.h in Headers */,
-				0388BD152840F47100D90282 /* alext.h in Headers */,
-				0388BD0F2840F47100D90282 /* math_defs.h in Headers */,
-				0388BD162840F47100D90282 /* bool.h in Headers */,
-				0388BD142840F47100D90282 /* alc.h in Headers */,
-				0388BCED2840D8E700D90282 /* alThunk.h in Headers */,
-				0388BD0E2840F47100D90282 /* align.h in Headers */,
-				0388BCF02840D8E700D90282 /* alu.h in Headers */,
-				0388BD132840F47100D90282 /* efx-presets.h in Headers */,
-				0388BD1A2840F47200D90282 /* uintmap.h in Headers */,
-				0388BCEF2840D8E700D90282 /* alListener.h in Headers */,
-				0388BCE92840D8E700D90282 /* alAuxEffectSlot.h in Headers */,
+				036529E930C2B58B00E080DF /* alext.h in Headers */,
+				036529EA30C2B58B00E080DF /* efx-presets.h in Headers */,
+				036529EB30C2B58B00E080DF /* efx.h in Headers */,
+				036529EC30C2B58B00E080DF /* efx-creative.h in Headers */,
+				036529ED30C2B58B00E080DF /* al.h in Headers */,
+				036529EE30C2B58B00E080DF /* alc.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -447,48 +693,87 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0388BCFB2840D8E700D90282 /* alEffect.c in Sources */,
-				0388BCBE2840D8A300D90282 /* reverb.c in Sources */,
-				0388BCAE2840D8A300D90282 /* bsinc.c in Sources */,
-				0388BC972840D8A300D90282 /* ALu.c in Sources */,
-				0388BCB92840D8A300D90282 /* chorus.c in Sources */,
-				0388BC9B2840D8A300D90282 /* coreaudio.c in Sources */,
-				0388BC952840D8A300D90282 /* alcConfig.c in Sources */,
-				0388BCB72840D8A300D90282 /* modulator.c in Sources */,
-				0388BC9A2840D8A300D90282 /* bs2b.c in Sources */,
-				0388BC922840D8A300D90282 /* mixer.c in Sources */,
-				0388BCBB2840D8A300D90282 /* flanger.c in Sources */,
-				0388BCC02840D8A300D90282 /* echo.c in Sources */,
-				0388BCFA2840D8E700D90282 /* alFilter.c in Sources */,
-				0388BCAA2840D8A300D90282 /* loopback.c in Sources */,
-				0388BCF82840D8E700D90282 /* alBuffer.c in Sources */,
-				0388BCFD2840D8E700D90282 /* alState.c in Sources */,
-				0388BCF72840D8E700D90282 /* sample_cvt.c in Sources */,
-				0388BCBA2840D8A300D90282 /* equalizer.c in Sources */,
-				0388BCC92840D8D000D90282 /* atomic.c in Sources */,
-				0388BCE62840D8E700D90282 /* alExtension.c in Sources */,
-				0388BCBD2840D8A300D90282 /* compressor.c in Sources */,
-				0388BCB82840D8A300D90282 /* dedicated.c in Sources */,
-				0388BCCA2840D8D000D90282 /* rwlock.c in Sources */,
-				0388BCFC2840D8E700D90282 /* alThunk.c in Sources */,
-				0388BCB12840D8A300D90282 /* hrtf.c in Sources */,
-				0388BC932840D8A300D90282 /* mixer_c.c in Sources */,
-				0388BCCB2840D8D000D90282 /* threads.c in Sources */,
-				0388BCBF2840D8A300D90282 /* null.c in Sources */,
-				0388BCB02840D8A300D90282 /* helpers.c in Sources */,
-				0388BC942840D8A300D90282 /* mixer_inc.c in Sources */,
-				0388BCB62840D8A300D90282 /* autowah.c in Sources */,
-				0388BCA02840D8A300D90282 /* base.c in Sources */,
-				0388BCE82840D8E700D90282 /* alListener.c in Sources */,
-				0388BCC82840D8D000D90282 /* uintmap.c in Sources */,
-				0388BCF92840D8E700D90282 /* alAuxEffectSlot.c in Sources */,
-				0388BCB22840D8A300D90282 /* alcRing.c in Sources */,
-				0388BCA82840D8A300D90282 /* null.c in Sources */,
-				0388BCBC2840D8A300D90282 /* distortion.c in Sources */,
-				0388BCF62840D8E700D90282 /* alSource.c in Sources */,
-				0388BCC12840D8A300D90282 /* panning.c in Sources */,
-				0388BCE72840D8E700D90282 /* alError.c in Sources */,
-				0388BC902840D8A300D90282 /* ALc.c in Sources */,
+				03652C6B30C2C65600E080DF /* alcomplex.cpp in Sources */,
+				03652C6D30C2C65600E080DF /* almalloc.cpp in Sources */,
+				03652C6E30C2C65600E080DF /* alstring.cpp in Sources */,
+				03652C7030C2C65600E080DF /* strutils.cpp in Sources */,
+				03652C7130C2C65600E080DF /* threads.cpp in Sources */,
+				03652C6A30C2C61F00E080DF /* polyphase_resampler.cpp in Sources */,
+				03652C6930C2C5E300E080DF /* ringbuffer.cpp in Sources */,
+				03652C5030C2BBCF00E080DF /* autowah.cpp in Sources */,
+				03652C5130C2BBCF00E080DF /* chorus.cpp in Sources */,
+				03652C5230C2BBCF00E080DF /* compressor.cpp in Sources */,
+				03652C5330C2BBCF00E080DF /* convolution.cpp in Sources */,
+				03652C5430C2BBCF00E080DF /* dedicated.cpp in Sources */,
+				03652C5530C2BBCF00E080DF /* distortion.cpp in Sources */,
+				03652C5630C2BBCF00E080DF /* echo.cpp in Sources */,
+				03652C5830C2BBCF00E080DF /* equalizer.cpp in Sources */,
+				03652C5930C2BBCF00E080DF /* fshifter.cpp in Sources */,
+				03652C5A30C2BBCF00E080DF /* modulator.cpp in Sources */,
+				03652C5B30C2BBCF00E080DF /* null.cpp in Sources */,
+				03652C5C30C2BBCF00E080DF /* pshifter.cpp in Sources */,
+				03652C5D30C2BBCF00E080DF /* reverb.cpp in Sources */,
+				03652C5E30C2BBCF00E080DF /* vmorpher.cpp in Sources */,
+				03652C5F30C2BBCF00E080DF /* auxeffectslot.cpp in Sources */,
+				03652C6030C2BBCF00E080DF /* buffer.cpp in Sources */,
+				03652C6130C2BBCF00E080DF /* effect.cpp in Sources */,
+				03652C6230C2BBCF00E080DF /* error.cpp in Sources */,
+				03652C6330C2BBCF00E080DF /* event.cpp in Sources */,
+				03652C6430C2BBCF00E080DF /* extension.cpp in Sources */,
+				03652C6530C2BBCF00E080DF /* filter.cpp in Sources */,
+				03652C6630C2BBCF00E080DF /* listener.cpp in Sources */,
+				03652C6730C2BBCF00E080DF /* source.cpp in Sources */,
+				03652C6830C2BBCF00E080DF /* state.cpp in Sources */,
+				03652C3430C2BB7100E080DF /* biquad.cpp in Sources */,
+				03652C3530C2BB7100E080DF /* nfc.cpp in Sources */,
+				03652C3630C2BB7100E080DF /* splitter.cpp in Sources */,
+				03652C3730C2BB7100E080DF /* mixer_c.cpp in Sources */,
+				03652C3930C2BB7100E080DF /* ambdec.cpp in Sources */,
+				03652C3A30C2BB7100E080DF /* ambidefs.cpp in Sources */,
+				03652C3B30C2BB7100E080DF /* bformatdec.cpp in Sources */,
+				03652C3C30C2BB7100E080DF /* bs2b.cpp in Sources */,
+				03652C3D30C2BB7100E080DF /* bsinc_tables.cpp in Sources */,
+				03652C3E30C2BB7100E080DF /* buffer_storage.cpp in Sources */,
+				03652C3F30C2BB7100E080DF /* context.cpp in Sources */,
+				03652C4030C2BB7100E080DF /* converter.cpp in Sources */,
+				03652C4130C2BB7100E080DF /* cpu_caps.cpp in Sources */,
+				03652C4230C2BB7100E080DF /* devformat.cpp in Sources */,
+				03652C4330C2BB7100E080DF /* device.cpp in Sources */,
+				03652C4430C2BB7100E080DF /* effectslot.cpp in Sources */,
+				03652C4530C2BB7100E080DF /* except.cpp in Sources */,
+				03652C4630C2BB7100E080DF /* fmt_traits.cpp in Sources */,
+				03652C4730C2BB7100E080DF /* fpu_ctrl.cpp in Sources */,
+				03652C4830C2BB7100E080DF /* helpers.cpp in Sources */,
+				03652C4930C2BB7100E080DF /* hrtf.cpp in Sources */,
+				03652C4A30C2BB7100E080DF /* logging.cpp in Sources */,
+				03652C4B30C2BB7100E080DF /* mastering.cpp in Sources */,
+				03652C4C30C2BB7100E080DF /* mixer.cpp in Sources */,
+				03652C4D30C2BB7100E080DF /* uhjfilter.cpp in Sources */,
+				03652C4F30C2BB7100E080DF /* voice.cpp in Sources */,
+				03652C1C30C2BA9B00E080DF /* base.cpp in Sources */,
+				03652C1D30C2BA9B00E080DF /* coreaudio.cpp in Sources */,
+				03652C1E30C2BA9B00E080DF /* loopback.cpp in Sources */,
+				03652C1F30C2BA9B00E080DF /* null.cpp in Sources */,
+				03652C2030C2BA9B00E080DF /* autowah.cpp in Sources */,
+				03652C2130C2BA9B00E080DF /* chorus.cpp in Sources */,
+				03652C2230C2BA9B00E080DF /* compressor.cpp in Sources */,
+				03652C2330C2BA9B00E080DF /* convolution.cpp in Sources */,
+				03652C2430C2BA9B00E080DF /* dedicated.cpp in Sources */,
+				03652C2530C2BA9B00E080DF /* distortion.cpp in Sources */,
+				03652C2630C2BA9B00E080DF /* echo.cpp in Sources */,
+				03652C2730C2BA9B00E080DF /* equalizer.cpp in Sources */,
+				03652C2830C2BA9B00E080DF /* fshifter.cpp in Sources */,
+				03652C2930C2BA9B00E080DF /* modulator.cpp in Sources */,
+				03652C2A30C2BA9B00E080DF /* null.cpp in Sources */,
+				03652C2B30C2BA9B00E080DF /* pshifter.cpp in Sources */,
+				03652C2C30C2BA9B00E080DF /* reverb.cpp in Sources */,
+				03652C2D30C2BA9B00E080DF /* vmorpher.cpp in Sources */,
+				03652C2E30C2BA9B00E080DF /* alc.cpp in Sources */,
+				03652C2F30C2BA9B00E080DF /* alconfig.cpp in Sources */,
+				03652C3030C2BA9B00E080DF /* alu.cpp in Sources */,
+				03652C3130C2BA9B00E080DF /* context.cpp in Sources */,
+				03652C3230C2BA9B00E080DF /* device.cpp in Sources */,
+				03652C3330C2BA9B00E080DF /* panning.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -500,7 +785,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = "$(ARCHS_STANDARD)";
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
@@ -509,7 +794,7 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_C_LANGUAGE_STANDARD = c17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -517,6 +802,9 @@
 					"$(inherited)",
 					DARWIN_NO_CARBON,
 					AL_ALEXT_PROTOTYPES,
+					"RESTRICT=__restrict",
+					AL_BUILD_LIBRARY,
+					HAVE_COREAUDIO,
 				);
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
@@ -535,7 +823,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = "$(ARCHS_STANDARD)";
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
@@ -544,10 +832,13 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_C_LANGUAGE_STANDARD = c17;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					DARWIN_NO_CARBON,
 					AL_ALEXT_PROTOTYPES,
+					"RESTRICT=__restrict",
+					AL_BUILD_LIBRARY,
+					HAVE_COREAUDIO,
 				);
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
@@ -570,15 +861,23 @@
 				GCC_PREFIX_HEADER = "";
 				GCC_PREPROCESSOR_DEFINITIONS = "$(inherited)";
 				HEADER_SEARCH_PATHS = (
-					"../../libgid/external/openal-soft-1.17.2/include",
-					"../../libgid/external/openal-soft-1.17.2/Alc",
-					"../../libgid/external/openal-soft-1.17.2/OpenAL32/Include",
+					"../../libgid/external/openal-soft/include",
+					"../../libgid/external/openal-soft/alc",
+					"../../libgid/external/openal-soft",
 				);
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "$(AVAILABLE_PLATFORMS)";
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2,3,4,6,7";
+				TVOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_TVOS_DEPLOYMENT_TARGET)";
 			};
 			name = Debug;
 		};
@@ -591,15 +890,23 @@
 				GCC_PREFIX_HEADER = "";
 				GCC_PREPROCESSOR_DEFINITIONS = "$(inherited)";
 				HEADER_SEARCH_PATHS = (
-					"../../libgid/external/openal-soft-1.17.2/include",
-					"../../libgid/external/openal-soft-1.17.2/Alc",
-					"../../libgid/external/openal-soft-1.17.2/OpenAL32/Include",
+					"../../libgid/external/openal-soft/include",
+					"../../libgid/external/openal-soft/alc",
+					"../../libgid/external/openal-soft",
 				);
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "$(AVAILABLE_PLATFORMS)";
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2,3,4,6,7";
+				TVOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_TVOS_DEPLOYMENT_TARGET)";
 			};
 			name = Release;
 		};
