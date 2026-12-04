@@ -12,13 +12,13 @@ qtapp.install: qtlibs.install qtplugins.install qt.install
 qtapp.clean: qtlibs.clean qtplugins.clean qt.clean
 
 
-vpath %.dylib libgideros:libgvfs:libgid:$(LUA_ENGINE)
+vpath %.dylib libgideros:libgvfs:libgid:libgid/openal:$(LUA_ENGINE)
 
 $(SDK)/lib/desktop/%: %
 	cp $^ $(SDK)/lib/desktop
 	
 
-SDK_LIBS_QTLIST=libgideros liblua libgid libgvfs
+SDK_LIBS_QTLIST=libgideros liblua libgid libgvfs libopenal
 SDK_LIBS_QT=$(addsuffix .1.dylib,$(SDK_LIBS_QTLIST)) $(addsuffix .dylib,$(SDK_LIBS_QTLIST))
 
 sdk.qtlibs.dir:
@@ -26,9 +26,9 @@ sdk.qtlibs.dir:
 
 sdk.qtlibs: sdk.headers sdk.qtlibs.dir $(addprefix $(SDK)/lib/desktop/,$(SDK_LIBS_QT))			
 			
-buildqtlibs: $(addsuffix .qmake.rel,libpystring libgvfs libgid/xmp) libgid.qmake5.rel $(addsuffix .qmake.rel,$(LUA_ENGINE) libgideros) sdk.qtlibs
+buildqtlibs: $(addsuffix .qmake.rel,libpystring libgvfs libgid/xmp libgid/openal) libgid.qmake5.rel $(addsuffix .qmake.rel,$(LUA_ENGINE) libgideros) sdk.qtlibs
 
-qtlibs.clean: $(addsuffix .qmake.clean,libpystring libgvfs libgid/xmp libgid $(LUA_ENGINE) libgideros)
+qtlibs.clean: $(addsuffix .qmake.clean,libpystring libgvfs libgid/xmp libgid/openal libgid $(LUA_ENGINE) libgideros)
 
 
 qtlibs.install: buildqtlibs

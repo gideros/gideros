@@ -23,6 +23,9 @@ win32 {
 unix:!macx {
 	DEFINES += HAVE_ALSA
 }
+macx {
+	DEFINES += HAVE_COREAUDIO
+}
 #openal Common FILES
 SOURCES  += \
         $${LOCAL_OPENAL_PATH}/openal-soft$${LOCAL_OPENAL_VERSION}/al/auxeffectslot.cpp \
@@ -124,4 +127,12 @@ SOURCES  += \
         $${LOCAL_OPENAL_PATH}/openal-soft$${LOCAL_OPENAL_VERSION}/alc/backends/alsa.cpp        
 	DEFINES += HAVE_ALSA
 	LIBS+= -lasound
+}
+macx {
+SOURCES  += \
+        $${LOCAL_OPENAL_PATH}/openal-soft$${LOCAL_OPENAL_VERSION}/alc/backends/coreaudio.cpp        
+	LIBS+= -framework CoreAudio \
+	    -framework AudioToolbox \
+            -framework AudioUnit \
+            -framework CoreFoundation
 }

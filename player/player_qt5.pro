@@ -77,12 +77,12 @@ macx {
     TARGET = "Gideros Player"
 
     LIBS += \
-        -framework OpenAL\
         -framework OpenGL\
         -framework CoreFoundation\
         -framework IOKit\
         -L"../libgid" -lgid\
         -L"../libgvfs" -lgvfs\
+        -L"../libgid/openal" -lopenal\
         -L"../$$LUA_ENGINE" -llua\
         -L"../libgideros" -lgideros\
         -L"../libpystring" -lpystring\
