@@ -29,10 +29,7 @@
 #include <QtGlobal>
 #endif
 
-#ifndef Q_OS_APPLE
-//Loop back should be available on every platform, but currently not on QT Mac
 #define HAS_LOOPBACK
-#endif
 
 #ifdef WINSTORE
 #undef max
