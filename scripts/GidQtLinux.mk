@@ -38,6 +38,7 @@ qtlibs.install: buildqtlibs
 	mkdir -p $(RELEASE)
 	cp $(ROOT)/libgid/libgid.so* $(RELEASE)
 	cp $(ROOT)/libgvfs/libgvfs.so* $(RELEASE)
+	cp $(ROOT)/libgid/openal/libopenal.so* $(RELEASE)
 	cp $(ROOT)/$(LUA_ENGINE)/liblua.so* $(RELEASE)
 	cp $(ROOT)/libgideros/libgideros.so* $(RELEASE)
 	cp $(ROOT)/libpystring/libpystring.so* $(RELEASE)
@@ -81,8 +82,6 @@ qlexilla.debug:
 	cp -P *.so* $$R/$(RELEASE)/Plugins; \
 	cp -P *.so* $$R/$(RELEASE)/Templates/Qt/LinuxDesktopTemplate/Plugins; \
 	cp -P *.so* $$R/$(RELEASE)/All\ Plugins/$*/bin/QtLinux	
-
-qtlibs.clean: $(addsuffix .qmake.clean,libpystring libgvfs libgid lua libgideros)
 
 buildqt: versioning $(addsuffix .qmake.$(QTTGT_EXT),texturepacker fontcreator ui) player.qmake5.$(QTTGT_EXT) $(addsuffix .qmake.$(QTTGT_EXT),gdrdeamon gdrbridge gdrexport desktop)
 
