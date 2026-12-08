@@ -15,22 +15,16 @@ Global
 		ogg\ogg.Shared\ogg.Shared.vcxitems*{44725aea-718f-4a96-903d-58d4eb02b614}*SharedItemsImports = 9
 	EndGlobalSection
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
-		Debug|ARM = Debug|ARM
 		Debug|x64 = Debug|x64
 		Debug|x86 = Debug|x86
-		Release|ARM = Release|ARM
 		Release|x64 = Release|x64
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{1EC00783-9790-4157-A9AD-CB13CB67B39A}.Debug|ARM.ActiveCfg = Debug|ARM
-		{1EC00783-9790-4157-A9AD-CB13CB67B39A}.Debug|ARM.Build.0 = Debug|ARM
 		{1EC00783-9790-4157-A9AD-CB13CB67B39A}.Debug|x64.ActiveCfg = Debug|x64
 		{1EC00783-9790-4157-A9AD-CB13CB67B39A}.Debug|x64.Build.0 = Debug|x64
 		{1EC00783-9790-4157-A9AD-CB13CB67B39A}.Debug|x86.ActiveCfg = Debug|Win32
 		{1EC00783-9790-4157-A9AD-CB13CB67B39A}.Debug|x86.Build.0 = Debug|Win32
-		{1EC00783-9790-4157-A9AD-CB13CB67B39A}.Release|ARM.ActiveCfg = Release|ARM
-		{1EC00783-9790-4157-A9AD-CB13CB67B39A}.Release|ARM.Build.0 = Release|ARM
 		{1EC00783-9790-4157-A9AD-CB13CB67B39A}.Release|x64.ActiveCfg = Release|x64
 		{1EC00783-9790-4157-A9AD-CB13CB67B39A}.Release|x64.Build.0 = Release|x64
 		{1EC00783-9790-4157-A9AD-CB13CB67B39A}.Release|x86.ActiveCfg = Release|Win32

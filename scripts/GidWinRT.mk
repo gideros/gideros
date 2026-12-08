@@ -106,16 +106,21 @@ winrt.libs.clean: winrt.lua.clean winrt.gvfs.clean
 	cp Release/All\ Plugins/$*/bin/WinRT/$(WINRT_CONF)/Win32/*.Windows.lib $(RELEASE)/All\ Plugins/$*/bin/WinRT/Win32/
 
 luasocket.plugin.winrt: luasocket.eplugin.winrt
-	
-
+	@:
 microphone.plugin.winrt: microphone.eplugin.winrt
+	@:
 	
 
 %.plugin.winrt.clean:
 	$(call WINRT_CLEAN,plugins/$*/source/winrt,$*)
+	
+%.eplugin.winrt.clean:
+	$(call WINRT_CLEAN,plugins/$*/source/winrt/$*,$*)
 
-luasocket.plugin.winrt.clean:
-	$(call WINRT_CLEAN,plugins/luasocket/source/winrt/luasocket,luasocket)
+luasocket.plugin.winrt.clean: luasocket.eplugin.winrt.clean
+	@:	
+microphone.plugin.winrt.clean: microphone.eplugin.winrt.clean
+	@:
 
 winrt.plugins: 
 	$(SUBMAKE) $(addsuffix .plugin.winrt,$(PLUGINS_WINRT))
