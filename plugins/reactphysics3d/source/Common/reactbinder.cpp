@@ -386,7 +386,7 @@ static int r3dWorld_Step(lua_State* L) {
         }
 #ifndef _NO_THROW
     } catch (std::exception &e) {
-        throw;
+		luaL_error(L, "r3d world step failed: %s", e.what());
 	} catch (...) {
 		luaL_error(L,"Failed to step world, something is not set up correctly");
 	}
