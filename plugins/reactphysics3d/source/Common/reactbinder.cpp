@@ -845,7 +845,7 @@ static int r3dBody_ResetTorque(lua_State* L) {
 	rp3d::RigidBody* body = static_cast<rp3d::RigidBody*>(binder.getInstance(
 			"r3dBody", 1));
     CHECK_BODY(body,1);
-    body->resetForce();
+    body->resetTorque();
 	return 0;
 }
 
@@ -1755,7 +1755,7 @@ static int loader(lua_State *L) {
 	binder.createClass("r3dJoint", NULL/*"EventDispatcher"*/, NULL, NULL,
 			r3dJoint_functionList);
 	const luaL_Reg r3dBallAndSocketJoint_functionList[] = { { NULL, NULL }, };
-	binder.createClass("r3dBoxAndSocketJoint", "r3dJoint", NULL, NULL,
+	binder.createClass("r3dBallAndSocketJoint", "r3dJoint", NULL, NULL,
 			r3dBallAndSocketJoint_functionList);
 	const luaL_Reg r3dHingeJoint_functionList[] = {
 			{ "getAngle", r3dHingeJoint_GetAngle },
