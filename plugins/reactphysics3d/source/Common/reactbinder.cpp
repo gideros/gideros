@@ -13,12 +13,48 @@
 using namespace reactphysics3d;
 #include <utility>
 #include <set>
+#include <map>
 #include <stdexcept>
 
 #define _UNUSED(n)
 
 static lua_State *L;
 static char key_b2 = ' ';
+
+// Bodies that exist in a world. A destroyed body must not be freed again.
+static std::set<rp3d::RigidBody *> liveBodies;
+// Worlds that exist. A raw world pointer must not be used after the world dies.
+static std::set<rp3d::PhysicsWorld *> liveWorlds;
+
+// Colliders that exist. A Lua fixture object must not use a dead collider.
+static std::set<rp3d::Collider *> liveFixtures;
+// How many colliders use each shape. PhysicsCommon owns the shapes, so a shape
+// must not be destroyed while a collider still points to it.
+static std::map<rp3d::CollisionShape *, int> shapeUsers;
+// Shapes that exist. A Lua shape object must not be used after it is gone.
+static std::set<rp3d::CollisionShape *> liveShapes;
+// The colliders of each body, so they can be dropped when the body dies.
+static std::map<rp3d::RigidBody *, std::set<rp3d::Collider *> > bodyFixtures;
+
+// One collider less uses this shape.
+static void releaseShapeUser(rp3d::CollisionShape *shape) {
+	std::map<rp3d::CollisionShape *, int>::iterator it = shapeUsers.find(shape);
+	if (it == shapeUsers.end()) return;
+	if (--it->second <= 0) shapeUsers.erase(it);
+}
+
+// Remove all the colliders of a body from the live set.
+static void dropBodyFixtures(rp3d::RigidBody *body) {
+	std::map<rp3d::RigidBody *, std::set<rp3d::Collider *> >::iterator it =
+			bodyFixtures.find(body);
+	if (it == bodyFixtures.end()) return;
+	for (std::set<rp3d::Collider *>::iterator f = it->second.begin();
+			f != it->second.end(); ++f) {
+		releaseShapeUser((*f)->getCollisionShape());
+		liveFixtures.erase(*f);
+	}
+	bodyFixtures.erase(it);
+}
 
 static void getb2(lua_State* L) {
 	//StackChecker checker(L, "getb2", 0);
@@ -170,6 +206,7 @@ static int r3dWorld_create(lua_State* L) {
 	}
 
 	rp3d::PhysicsWorld *world = physicsCommon->createPhysicsWorld(ws);
+	liveWorlds.insert(world);
 
 	binder.pushInstance("r3dWorld", world);
     lua_newtable(L);
@@ -179,6 +216,7 @@ static int r3dWorld_create(lua_State* L) {
 }
 
 static int r3dWorld_destruct(void *p) {
+	Binder binder(L);
 	void* ptr = GIDEROS_DTOR_UDATA(p);
 	rp3d::PhysicsWorld* world = static_cast<rp3d::PhysicsWorld*>(ptr);
 	GidEventListener *e = events[world];
@@ -196,7 +234,24 @@ static int r3dWorld_destruct(void *p) {
             sprite->unref();
             body->setUserData(NULL);
         }
+        dropBodyFixtures(body);
+        liveBodies.erase(body);
+        //Clear the Lua links of the body, its world is about to go away
+        if (!lua_isclosing(L)) {
+            getb2(L, body);
+            if (!lua_isnil(L, -1)) {
+                lua_pushnil(L);
+                lua_setfield(L, -2, "__world");
+                lua_pushnil(L);
+                lua_setfield(L, -2, "__fixtures");
+                lua_pushnil(L);
+                lua_setfield(L, -2, "__joints");
+                binder.setInstance(-1, NULL);
+            }
+            lua_pop(L, 1);
+        }
     }
+    liveWorlds.erase(world);
     physicsCommon->destroyPhysicsWorld(world);
 
 	return 0;
@@ -302,6 +357,8 @@ static void toTransform(lua_State *L, int n, rp3d::Transform &transform) {
 }
 
 #define CHECK_BODY(body,argNum) if (!body) luaL_errorL(L,"Body at argument %d as been destroyed",argNum);
+#define CHECK_FIXTURE(fixture,argNum) if (!fixture || (liveFixtures.find(fixture) == liveFixtures.end())) luaL_errorL(L,"Fixture at argument %d has been destroyed",argNum);
+#define CHECK_SHAPE(shape,argNum) if (!shape || (liveShapes.find(shape) == liveShapes.end())) luaL_errorL(L,"Shape at argument %d has been destroyed",argNum);
 static int r3dWorld_CreateBody(lua_State* L) {
 	Binder binder(L);
 	rp3d::PhysicsWorld* world =
@@ -309,6 +366,7 @@ static int r3dWorld_CreateBody(lua_State* L) {
 	rp3d::Transform transform;
 	toTransform(L, 2, transform);
 	rp3d::RigidBody *body = world->createRigidBody(transform);
+	liveBodies.insert(body);
 	binder.pushInstance("r3dBody", body);
 
 	lua_newtable(L);
@@ -331,31 +389,54 @@ static int r3dWorld_DestroyBody(lua_State* L) {
 			static_cast<rp3d::PhysicsWorld*>(binder.getInstance("r3dWorld", 1));
 	rp3d::RigidBody* body = static_cast<rp3d::RigidBody*>(binder.getInstance(
 			"r3dBody", 2));
-	if (!body) return 0; //Sanity check in case we try to destroy it twice
-	//Clear joints for world table
-	lua_getfield(L, 1, "__joints");
-	lua_getfield(L, 2, "__joints");
+	//A body that is not in the live set is already gone
+	if (!body || (liveBodies.find(body) == liveBodies.end())) return 0;
+#ifndef _NO_THROW
+	try {
+#endif
+	//Clear the joints of this body in both tables: the body table and the
+	//world table. Both are keyed by the Lua joint object.
+	lua_getfield(L, 1, "__joints");   //Stack 3: world joint table
+	lua_getfield(L, 2, "__joints");   //Stack 4: body joint table
 	lua_pushnil(L);
-	while (lua_next(L, -2) != 0) {
-		lua_pop(L, 1);
-		lua_pushvalue(L, -1);
+	while (lua_next(L, 4) != 0) {
+		//Stack is: world, body, key, value
+		lua_pushvalue(L, -2);         //key
 		lua_pushnil(L);
-		lua_rawset(L, -4);
+		lua_rawset(L, 3);             //remove the key from the world table
+		lua_pushvalue(L, -2);         //key
+		lua_pushnil(L);
+		lua_rawset(L, 4);             //remove the key from the body table
+		lua_pop(L, 1);                //drop the value, keep the key for lua_next
 	}
+	lua_pop(L, 2);                    //drop both joint tables
 	//Remove world reference
 	lua_pushnil(L);
 	lua_setfield(L, 2, "__world");
+	//Remove the fixture links, the colliders are gone with the body
+	lua_pushnil(L);
+	lua_setfield(L, 2, "__fixtures");
 
     Sprite *lSprite=static_cast<Sprite*> (body->getUserData());
     if (lSprite) lSprite->unref();
     body->setUserData(NULL);
+	dropBodyFixtures(body);
 	world->destroyRigidBody(body);
+	liveBodies.erase(body);
 
 	binder.setInstance(2, NULL);
 
 	lua_pushlightuserdata(L, body);
 	lua_pushnil(L);
     setb2(L);
+
+#ifndef _NO_THROW
+	} catch (std::exception &e) {
+		luaL_error(L, "r3dWorld_DestroyBody failed: %s", e.what());
+	} catch (...) {
+		luaL_error(L, "r3dWorld_DestroyBody failed, something is not set up correctly");
+	}
+#endif
 
 	return 0;
 }
@@ -386,7 +467,7 @@ static int r3dWorld_Step(lua_State* L) {
         }
 #ifndef _NO_THROW
     } catch (std::exception &e) {
-        throw;
+		luaL_error(L, "r3d world step failed: %s", e.what());
 	} catch (...) {
 		luaL_error(L,"Failed to step world, something is not set up correctly");
 	}
@@ -439,6 +520,9 @@ static int r3dWorld_TestCollision(lua_State* L) {
 	Binder binder(L);
 	rp3d::PhysicsWorld* world =
 			static_cast<rp3d::PhysicsWorld*>(binder.getInstance("r3dWorld", 1));
+#ifndef _NO_THROW
+	try {
+#endif
 	if (lua_type(L,2)==LUA_TFUNCTION) {
 		GidCollisionCallback gcb(L,2);
 		world->testCollision(gcb);
@@ -461,6 +545,13 @@ static int r3dWorld_TestCollision(lua_State* L) {
 
 		}
 	}
+#ifndef _NO_THROW
+	} catch (std::exception &e) {
+		luaL_error(L, "r3dWorld_TestCollision failed: %s", e.what());
+	} catch (...) {
+		luaL_error(L, "r3dWorld_TestCollision failed, something is not set up correctly");
+	}
+#endif
 	return 0;
 }
 
@@ -518,9 +609,19 @@ static int r3dWorld_RayCast(lua_State* L) {
 	luaL_checktype(L, 8, LUA_TFUNCTION);
 	unsigned short cat = luaL_optinteger(L, 9, 0xFFFF);
 
+#ifndef _NO_THROW
+	try {
+#endif
 	Ray ray(rs, re);
 	GidRayCastCallback cb(L, 8);
 	world->raycast(ray, &cb, cat);
+#ifndef _NO_THROW
+	} catch (std::exception &e) {
+		luaL_error(L, "r3dWorld_RayCast failed: %s", e.what());
+	} catch (...) {
+		luaL_error(L, "r3dWorld_RayCast failed, something is not set up correctly");
+	}
+#endif
 
 	return 0;
 }
@@ -529,11 +630,19 @@ static int r3dBody_CreateFixture(lua_State* L) {
 	Binder binder(L);
 	rp3d::RigidBody* body = static_cast<rp3d::RigidBody*>(binder.getInstance(
 			"r3dBody", 1));
+	CHECK_BODY(body,1);
 	rp3d::CollisionShape* shape =
 			static_cast<rp3d::CollisionShape*>(binder.getInstance("r3dShape", 2));
+	CHECK_SHAPE(shape,2);
 	rp3d::Transform transform;
 	toTransform(L, 3, transform);
+#ifndef _NO_THROW
+	try {
+#endif
 	rp3d::Collider *fixture = body->addCollider(shape, transform);
+	shapeUsers[shape]++;
+	liveFixtures.insert(fixture);
+	bodyFixtures[body].insert(fixture);
 	binder.pushInstance("r3dFixture", fixture);
 	//Link shape to body
 	lua_getfield(L, 1, "__fixtures");
@@ -546,6 +655,14 @@ static int r3dBody_CreateFixture(lua_State* L) {
 	lua_pushvalue(L, -2);
 	setb2(L);
 
+#ifndef _NO_THROW
+	} catch (std::exception &e) {
+		luaL_error(L, "r3dBody_CreateFixture failed: %s", e.what());
+	} catch (...) {
+		luaL_error(L, "r3dBody_CreateFixture failed, something is not set up correctly");
+	}
+#endif
+
 	return 1;
 }
 
@@ -556,7 +673,16 @@ static int r3dBody_DestroyFixture(lua_State* L) {
     CHECK_BODY(body,1);
     rp3d::Collider* shape = static_cast<rp3d::Collider*>(binder.getInstance(
 			"r3dFixture", 2));
+	CHECK_FIXTURE(shape,2);
+#ifndef _NO_THROW
+	try {
+#endif
 	body->removeCollider(shape);
+	releaseShapeUser(shape->getCollisionShape());
+	liveFixtures.erase(shape);
+	std::map<rp3d::RigidBody *, std::set<rp3d::Collider *> >::iterator bf =
+			bodyFixtures.find(body);
+	if (bf != bodyFixtures.end()) bf->second.erase(shape);
 
 	//Unlink shape from body
 	lua_getfield(L, 1, "__fixtures");
@@ -570,6 +696,14 @@ static int r3dBody_DestroyFixture(lua_State* L) {
 	lua_pushlightuserdata(L, shape);
 	lua_pushnil(L);
 	setb2(L);
+
+#ifndef _NO_THROW
+	} catch (std::exception &e) {
+		luaL_error(L, "r3dBody_DestroyFixture failed: %s", e.what());
+	} catch (...) {
+		luaL_error(L, "r3dBody_DestroyFixture failed, something is not set up correctly");
+	}
+#endif
 
 	return 0;
 }
@@ -641,18 +775,20 @@ static int r3dBody_destruct(void *p) {
 	if (lua_isclosing(L)) return 0; //Worlds and all their bodies are going to be destroyed anyway
     void* ptr = GIDEROS_DTOR_UDATA(p);
     if (!ptr) return 0; //Was already destroyed
+    rp3d::RigidBody* body = static_cast<rp3d::RigidBody*>(ptr);
+    //This check guards the whole function: a body that is not in the live set
+    //is already gone, so neither branch below may touch it.
+    if (liveBodies.find(body) == liveBodies.end()) return 0;
 	lua_checkstack(L,16);
 	getb2(L,ptr);
     if (lua_isnil(L,-1)) {
-      //Body has been GC'ed, check if still live in the world
-      rp3d::RigidBody* body = static_cast<rp3d::RigidBody*>(ptr);
-      rp3d::PhysicsWorld* world = &(body->getWorld());
-      if (world!=NULL) { //Not yet destroyed
-          Sprite *lSprite=static_cast<Sprite*> (body->getUserData());
-          if (lSprite) lSprite->unref();
-          body->setUserData(NULL);
-          world->destroyRigidBody(body);
-      }
+      //Body has been GC'ed, but the live set says it still exists in a world
+      Sprite *lSprite=static_cast<Sprite*> (body->getUserData());
+      if (lSprite) lSprite->unref();
+      body->setUserData(NULL);
+      dropBodyFixtures(body);
+      liveBodies.erase(body);
+      body->getWorld().destroyRigidBody(body);
     }
     else {
         lua_getfield(L, -1, "__world");
@@ -672,6 +808,7 @@ static int r3dFixture_GetMaterial(lua_State* L) {
 	Binder binder(L);
 	rp3d::Collider* shape = static_cast<rp3d::Collider*>(binder.getInstance(
 			"r3dFixture", 1));
+	CHECK_FIXTURE(shape,1);
 	rp3d::Material& mat = shape->getMaterial();
 	lua_newtable(L);
 	lua_pushnumber(L, mat.getBounciness());
@@ -687,6 +824,7 @@ static int r3dFixture_SetMaterial(lua_State* L) {
 	Binder binder(L);
 	rp3d::Collider* shape = static_cast<rp3d::Collider*>(binder.getInstance(
 			"r3dFixture", 1));
+	CHECK_FIXTURE(shape,1);
 	rp3d::Material& mat = shape->getMaterial();
 	lua_getfield(L, 2, "bounciness");
 	if (!lua_isnil(L,-1))
@@ -707,6 +845,7 @@ static int r3dFixture_SetIsTrigger(lua_State* L) {
 	Binder binder(L);
 	rp3d::Collider* shape = static_cast<rp3d::Collider*>(binder.getInstance(
 			"r3dFixture", 1));
+	CHECK_FIXTURE(shape,1);
 	shape->setIsTrigger(lua_toboolean(L, 2));
 	return 0;
 }
@@ -845,7 +984,7 @@ static int r3dBody_ResetTorque(lua_State* L) {
 	rp3d::RigidBody* body = static_cast<rp3d::RigidBody*>(binder.getInstance(
 			"r3dBody", 1));
     CHECK_BODY(body,1);
-    body->resetForce();
+    body->resetTorque();
 	return 0;
 }
 
@@ -906,6 +1045,7 @@ static int r3dBoxShape_create(lua_State* L) {
 	rp3d::Vector3 sz;
 	TO_VECTOR(L, 1, sz);
 	rp3d::BoxShape *shape = physicsCommon->createBoxShape(sz);
+	liveShapes.insert(shape);
 	shapeType[shape]=SHP_BOX;
 
 	binder.pushInstance("r3dBoxShape", shape);
@@ -926,6 +1066,7 @@ static int r3dSphereShape_create(lua_State* L) {
 	Binder binder(L);
 
 	rp3d::SphereShape *shape = physicsCommon->createSphereShape(luaL_checknumber(L, 1));
+	liveShapes.insert(shape);
 	shapeType[shape]=SHP_SPHERE;
 
 	binder.pushInstance("r3dSphereShape", shape);
@@ -945,6 +1086,7 @@ static int r3dCapsuleShape_create(lua_State* L) {
 
 	rp3d::CapsuleShape *shape = physicsCommon->createCapsuleShape(luaL_checknumber(L, 1),
 			luaL_checknumber(L, 2));
+	liveShapes.insert(shape);
 	shapeType[shape]=SHP_CAPSULE;
 
 	binder.pushInstance("r3dCapsuleShape", shape);
@@ -982,7 +1124,13 @@ public:
 			luaL_error(L,
                     "Vertex array should contain a multiple of 3 items, %zu supplied",
 					vn);
+		//An empty mesh makes the library assert on its epsilon value
+		if (vn == 0)
+			luaL_error(L,"The vertex array is empty, a mesh needs at least one face");
 		size_t in = lua_objlen(L, n + 1);
+		//An empty mesh makes the library assert on its epsilon value
+		if (in == 0)
+			luaL_error(L,"The index array is empty, a mesh needs at least one face");
 		if (hasFaces) {
 			luaL_checktype(L, n + 2, LUA_TTABLE);
 			fc = lua_objlen(L, n + 2);
@@ -996,7 +1144,7 @@ public:
 				facesn[k] = nk;
 			}
             if ((size_t)nt>in) {
-				delete facesn;
+				delete[] facesn;
 				luaL_error(L,
                         "Faces reference more indices than supplied (%d>%zu)",
 						nt,in);
@@ -1019,7 +1167,7 @@ public:
 			lua_pop(L, 1);
             if ((ik <= 0)||((size_t)ik > vc)) {
                 delete[] indices;
-				if (facesn) delete facesn;
+				if (facesn) delete[] facesn;
 				luaL_error(L,
                         "Index array contains an invalid vertice index: %d, max:%zu",
 						ik, vc);
@@ -1034,9 +1182,9 @@ public:
 		}
 	}
  ~gidMesh() {
-	 delete indices;
-	 delete vertices;
-	 if (facesn) delete facesn;
+	 delete[] indices;
+	 delete[] vertices;
+	 if (facesn) delete[] facesn;
  }
 };
 
@@ -1069,8 +1217,8 @@ public:
 #ifndef _NO_THROW
 		} catch (std::runtime_error &e) {
 			delete[] faces;
-			delete indices;
-			delete vertices;
+			delete[] indices;
+			delete[] vertices;
 			luaL_error(L,"Invalid mesh, probably not convex or ill-formed");
 			polymesh=NULL;
 		}
@@ -1095,7 +1243,7 @@ public:
 		trimesh=physicsCommon->createTriangleMesh(triangleArray,msg);
 	}
  ~gidTriMesh() {
-	 physicsCommon->destroyTriangleMesh(trimesh);
+	 if (trimesh) physicsCommon->destroyTriangleMesh(trimesh);
  }
 };
 
@@ -1104,6 +1252,7 @@ static int r3dConvexMeshShape_create(lua_State* L) {
 
 	gidPolyMesh *gd=new gidPolyMesh(L, 1);
 	rp3d::ConvexMeshShape *shape = physicsCommon->createConvexMeshShape(gd->polymesh);
+	liveShapes.insert(shape);
 	shapeData[shape]=gd;
 	shapeType[shape]=SHP_CONVEX;
 
@@ -1125,7 +1274,13 @@ static int r3dConcaveMeshShape_create(lua_State* L) {
 	Binder binder(L);
 
 	gidTriMesh *gd=new gidTriMesh(L, 1);
+	//The library returns no triangle mesh when the vertices or the triangles are not valid
+	if (!gd->trimesh) {
+		delete gd;
+		luaL_error(L,"Invalid concave mesh, the triangle list cannot be used");
+	}
 	rp3d::ConcaveMeshShape *shape = physicsCommon->createConcaveMeshShape(gd->trimesh);
+	liveShapes.insert(shape);
 	shapeData[shape]=gd;
 	shapeType[shape]=SHP_CONCAVE;
 
@@ -1147,11 +1302,13 @@ class gidHeightField: public GidExtraData {
 protected:
 	float *data;
 public:
+	rp3d::HeightField *heightField; //Owned here, PhysicsCommon does not free it
 	gidHeightField(float *data) {
 		this->data=data;
+		this->heightField=NULL;
 	}
 	~gidHeightField() {
-		delete data;
+		delete[] data;
 	}
 };
 
@@ -1160,15 +1317,15 @@ static int r3dHeightFieldShape_create(lua_State* L) {
 	Binder binder(L);
 	int w=luaL_checkinteger(L,1);
 	int h=luaL_checkinteger(L,2);
-	float ih=luaL_checknumber(L,3);
-	float ah=luaL_checknumber(L,4);
-	luaL_checktype(L, 5, LUA_TTABLE);
-	size_t hn = lua_objlen(L, 5);
+	if ((w < 2) || (h < 2))
+		luaL_error(L,"Height field needs at least 2x2 height values, %dx%d given",w,h);
+	luaL_checktype(L, 3, LUA_TTABLE);
+	size_t hn = lua_objlen(L, 3);
     if (hn!=(size_t)(w*h))
         luaL_error(L,"Height field size mismatch (%dx%d!=%zu)",w,h,hn);
 	float *d=new float[hn];
 	for (size_t k = 0; k < hn; k++) {
-		lua_rawgeti(L, 5, k + 1);
+		lua_rawgeti(L, 3, k + 1);
 		d[k] = luaL_optnumber(L, -1, 0);
 		lua_pop(L, 1);
 	}
@@ -1176,7 +1333,19 @@ static int r3dHeightFieldShape_create(lua_State* L) {
 	gidHeightField *gd=new gidHeightField(d);
 	std::vector<Message> msg;
 	rp3d::HeightField *hf = physicsCommon->createHeightField(w,h,d, rp3d::HeightField::HeightDataType::HEIGHT_FLOAT_TYPE,msg);
+	//The library returns no height field when the height values are not valid
+	if (!hf) {
+		delete gd; //this also frees the height data
+		luaL_error(L,"Invalid height field, the height values cannot be used");
+	}
+	gd->heightField = hf;
 	rp3d::HeightFieldShape *shape = physicsCommon->createHeightFieldShape(hf);
+	if (!shape) {
+		physicsCommon->destroyHeightField(hf);
+		delete gd; //the destructor only frees the height data, not the height field
+		luaL_error(L,"Failed to create the height field shape");
+	}
+	liveShapes.insert(shape);
 	shapeData[shape]=gd;
 	shapeType[shape]=SHP_HEIGHTFIELD;
 
@@ -1196,19 +1365,52 @@ static int r3dHeightFieldShape_SetScale(lua_State* L) {
 
 static int r3dShape_destruct(void *p) {
 	void* ptr = GIDEROS_DTOR_UDATA(p);
+	if (!ptr) return 0;
 	rp3d::CollisionShape* shape = static_cast<rp3d::CollisionShape*>(ptr);
 
-	if (shapeData[shape]) delete shapeData[shape];
-	switch (shapeType[shape]) {
+	//A shape that a collider still uses is owned by PhysicsCommon, which frees
+	//it in release(). Destroy it here only when no collider uses it.
+	std::map<rp3d::CollisionShape *, int>::iterator us = shapeUsers.find(shape);
+	if (us != shapeUsers.end()) {
+		if (us->second > 0) return 0;
+		shapeUsers.erase(us);
+	}
+
+	//Without a known type, leave the shape and its data to PhysicsCommon
+	std::map<rp3d::CollisionShape *, ShapeType>::iterator ut =
+			shapeType.find(shape);
+	if (ut == shapeType.end()) return 0;
+	ShapeType type = ut->second;
+	shapeType.erase(ut);
+	liveShapes.erase(shape);
+
+	//Keep the extra data until the shape is destroyed, the height field needs it
+	GidExtraData *extraData = NULL;
+	std::map<rp3d::CollisionShape *, GidExtraData *>::iterator ud =
+			shapeData.find(shape);
+	if (ud != shapeData.end()) {
+		extraData = ud->second;
+		shapeData.erase(ud);
+	}
+
+	switch (type) {
 	case SHP_BOX: physicsCommon->destroyBoxShape((BoxShape *)shape); break;
 	case SHP_SPHERE: physicsCommon->destroySphereShape((SphereShape *)shape); break;
 	case SHP_CAPSULE: physicsCommon->destroyCapsuleShape((CapsuleShape *)shape); break;
 	case SHP_CONVEX: physicsCommon->destroyConvexMeshShape((ConvexMeshShape *)shape); break;
 	case SHP_CONCAVE: physicsCommon->destroyConcaveMeshShape((ConcaveMeshShape *)shape); break;
-	case SHP_HEIGHTFIELD: physicsCommon->destroyHeightFieldShape((HeightFieldShape *)shape); break;
+	case SHP_HEIGHTFIELD: {
+		physicsCommon->destroyHeightFieldShape((HeightFieldShape *)shape);
+		//The shape does not free its height field, do it here
+		gidHeightField *gd = static_cast<gidHeightField *>(extraData);
+		if (gd && gd->heightField) {
+			physicsCommon->destroyHeightField(gd->heightField);
+			gd->heightField = NULL;
+		}
+	} break;
 	}
-	shapeData.erase(shape);
-	shapeType.erase(shape);
+
+	if (extraData) delete extraData;
 
 	return 0;
 }
@@ -1217,6 +1419,7 @@ static int r3dFixture_SetCollisionCategoryBits(lua_State* L) {
 	Binder binder(L);
 	rp3d::Collider* shape = static_cast<rp3d::Collider*>(binder.getInstance(
 			"r3dFixture", 1));
+	CHECK_FIXTURE(shape,1);
 	shape->setCollisionCategoryBits(luaL_checkinteger(L, 2));
 	return 0;
 }
@@ -1225,6 +1428,7 @@ static int r3dFixture_SetCollideWithMaskBits(lua_State* L) {
 	Binder binder(L);
 	rp3d::Collider* shape = static_cast<rp3d::Collider*>(binder.getInstance(
 			"r3dFixture", 1));
+	CHECK_FIXTURE(shape,1);
 	shape->setCollideWithMaskBits(luaL_checkinteger(L, 2));
 	return 0;
 }
@@ -1233,6 +1437,7 @@ static int r3dFixture_RayCast(lua_State* L) {
 	Binder binder(L);
 	rp3d::Collider* shape = static_cast<rp3d::Collider*>(binder.getInstance(
 			"r3dFixture", 1));
+	CHECK_FIXTURE(shape,1);
 	rp3d::Vector3 rs, re;
 	TO_VECTOR(L, 2, rs);
 	TO_VECTOR(L, 5, re);
@@ -1277,6 +1482,7 @@ static int r3dFixture_TestPointInside(lua_State* L) {
 	Binder binder(L);
 	rp3d::Collider* shape = static_cast<rp3d::Collider*>(binder.getInstance(
 			"r3dFixture", 1));
+	CHECK_FIXTURE(shape,1);
 	rp3d::Vector3 pt;
 	TO_VECTOR(L, 2, pt);
 	lua_pushboolean(L,shape->testPointInside(pt));
@@ -1322,6 +1528,28 @@ static void world_createJoint(lua_State* L) {
 	lua_pop(L, 1);
 }
 
+//Create a joint and turn a library exception into a Lua error
+static void createJointFailed(lua_State *L, const char *name, const char *why) {
+	luaL_error(L, "create%sJoint failed: %s", name, why);
+}
+
+template <class JointClass, class InfoClass>
+static JointClass *createJointSafe(lua_State *L, rp3d::PhysicsWorld *world,
+		const InfoClass &info, const char *name) {
+#ifndef _NO_THROW
+	try {
+#endif
+	return static_cast<JointClass *>(world->createJoint(info));
+#ifndef _NO_THROW
+	} catch (std::exception &e) {
+		createJointFailed(L, name, e.what());
+	} catch (...) {
+		createJointFailed(L, name, "something is not set up correctly");
+	}
+#endif
+	return NULL;
+}
+
 static int r3dWorld_CreateBallAndSocketJoint(lua_State* L) {
 	Binder binder(L);
 
@@ -1348,8 +1576,8 @@ static int r3dWorld_CreateBallAndSocketJoint(lua_State* L) {
 		lua_pop(L, 1);
 	}
 
-	rp3d::BallAndSocketJoint *joint =
-			(rp3d::BallAndSocketJoint *) world->createJoint(ji);
+	rp3d::BallAndSocketJoint *joint = createJointSafe<rp3d::BallAndSocketJoint>(
+			L, world, ji, "BallAndSocket");
 
 	binder.pushInstance("r3dBallAndSocketJoint", joint);
 	world_createJoint(L);
@@ -1399,7 +1627,8 @@ static int r3dWorld_CreateHingeJoint(lua_State* L) {
 		ji.maxMotorTorque = luaL_optnumber(L, -1, 0);
 		lua_pop(L, 1);
 	}
-	rp3d::HingeJoint *joint = (rp3d::HingeJoint *) world->createJoint(ji);
+	rp3d::HingeJoint *joint = createJointSafe<rp3d::HingeJoint>(
+			L, world, ji, "Hinge");
 
 	binder.pushInstance("r3dHingeJoint", joint);
 	world_createJoint(L);
@@ -1449,7 +1678,8 @@ static int r3dWorld_CreateSliderJoint(lua_State* L) {
 		ji.maxMotorForce = luaL_optnumber(L, -1, 0);
 		lua_pop(L, 1);
 	}
-	rp3d::SliderJoint *joint = (rp3d::SliderJoint *) world->createJoint(ji);
+	rp3d::SliderJoint *joint = createJointSafe<rp3d::SliderJoint>(
+			L, world, ji, "Slider");
 
 	binder.pushInstance("r3dSliderJoint", joint);
 	world_createJoint(L);
@@ -1480,7 +1710,8 @@ static int r3dWorld_CreateFixedJoint(lua_State* L) {
 		ji.isCollisionEnabled = lua_toboolean(L, -1);
 		lua_pop(L, 1);
 	}
-	rp3d::FixedJoint *joint = (rp3d::FixedJoint *) world->createJoint(ji);
+	rp3d::FixedJoint *joint = createJointSafe<rp3d::FixedJoint>(
+			L, world, ji, "Fixed");
 
 	binder.pushInstance("r3dFixedJoint", joint);
 	world_createJoint(L);
@@ -1520,7 +1751,7 @@ void r3dDebugDraw::doDraw(const CurrentTransform& , float _UNUSED(sx), float _UN
 	colors[i].g = (c >> 8) & 0xFF; \
 	colors[i].b = (c >> 0) & 0xFF; \
 	colors[i].a = 0xFF; }
-	if (world_)
+	if (world_ && (liveWorlds.find(world_) != liveWorlds.end()))
 	{
 		bool wireframe=true;
 		DebugRenderer& dr = world_->getDebugRenderer();
@@ -1600,7 +1831,10 @@ r3dDebugDraw::r3dDebugDraw(LuaApplication* application,rp3d::PhysicsWorld *world
 
 r3dDebugDraw::~r3dDebugDraw()
 {
-	world_->setIsDebugRenderingEnabled(false);
+	//The world may be gone before this object: only touch a world that lives
+	if (world_ && (liveWorlds.find(world_) != liveWorlds.end()))
+		world_->setIsDebugRenderingEnabled(false);
+	world_ = NULL;
 }
 
 int r3dDebugDraw_create(lua_State* L)
@@ -1610,6 +1844,8 @@ int r3dDebugDraw_create(lua_State* L)
 	LuaApplication* application = static_cast<LuaApplication*>(luaL_getdata(L));
 	rp3d::PhysicsWorld* world =
 			static_cast<rp3d::PhysicsWorld*>(binder.getInstance("r3dWorld", 1));
+	if (!world || (liveWorlds.find(world) == liveWorlds.end()))
+		luaL_errorL(L, "Debug draw needs a live world");
 
 	r3dDebugDraw* debugDraw = new r3dDebugDraw(application,world);
 	binder.pushInstance("r3dDebugDraw", debugDraw->proxy_);
@@ -1755,7 +1991,7 @@ static int loader(lua_State *L) {
 	binder.createClass("r3dJoint", NULL/*"EventDispatcher"*/, NULL, NULL,
 			r3dJoint_functionList);
 	const luaL_Reg r3dBallAndSocketJoint_functionList[] = { { NULL, NULL }, };
-	binder.createClass("r3dBoxAndSocketJoint", "r3dJoint", NULL, NULL,
+	binder.createClass("r3dBallAndSocketJoint", "r3dJoint", NULL, NULL,
 			r3dBallAndSocketJoint_functionList);
 	const luaL_Reg r3dHingeJoint_functionList[] = {
 			{ "getAngle", r3dHingeJoint_GetAngle },
