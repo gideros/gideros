@@ -61,3 +61,8 @@ stage:addChild(shape)
 ## Join the Gideros community
 
 Gideros has an active, friendly community. We have a lively, helpful team of Gideros experts, users and newcomers discussing the future of Gideros and games development. [Join us here](https://forum.gideros.rocks/)
+
+## See also
+
+[Lua Virtualizer](https://www.pelock.com/products/lua-virtualizer) — commercial Lua/Luau virtualizer with GUI, CLI, and API.
+
